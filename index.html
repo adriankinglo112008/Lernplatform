@@ -9,14 +9,15 @@
 <meta property="og:description" content="Üben und Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<!-- lernplattform_v24 -->
+<!-- lernplattform_v26 -->
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f3ee;--paper:#fff;--ink:#1e1d1a;--mute:#6b675e;--line:#e2ded4;--acc:#1f5f8b;--accs:#e6eff6;--ok:#2f7d4a;--oks:#e5f3ea;--bad:#b23b2e;--bads:#fbe9e6;--warn:#9a6a00}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
-header{padding:28px 20px 8px;max-width:920px;margin:auto}
-h1{font-family:'Source Serif 4',serif;font-size:30px;margin:0 0 4px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 0}
+header>*{max-width:920px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+h1{font-family:'Source Serif 4',serif;font-size:20px;margin:0;line-height:1.2}
 .sub{color:var(--mute);margin:0}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{max-width:920px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
@@ -165,7 +166,6 @@ mark{margin:0 -3px}
 .au{min-height:44px}
 
 /* ---- Auseinandernehmen (3D) ---- */
-#xvb{margin:8px 0 0;font-size:13px;padding:6px 12px}
 #xvo{display:none;position:fixed;inset:0;z-index:60;background:#d8d4cb;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:1900px;perspective-origin:50% 42%}
 #xvo.on{display:block}#xvo.drag{cursor:grabbing}
 #xvs{position:absolute;left:50%;top:40%;width:0;height:0;transform-style:preserve-3d}
@@ -180,13 +180,66 @@ mark{margin:0 -3px}
 #xvx{position:absolute;top:14px;right:16px;cursor:pointer}
 @media(prefers-reduced-motion:no-preference){.xvl{transition:transform .7s cubic-bezier(.2,.8,.2,1)}#xvs.drag .xvl{transition:none}#xvs{transition:transform .8s cubic-bezier(.2,.8,.2,1)}#xvs.drag{transition:none}}
 @media print{#xvb,#xvo{display:none!important}}
+
+/* v25: Top-Bar, Tabs, Chip */
+#homeLink{display:none!important}
+.heat{width:fit-content;max-width:100%}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;min-width:0}
+.av{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.cname{font-size:14px;font-weight:600;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gl{margin:0;padding:6px 12px;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:4px;padding-bottom:0;overflow-x:auto}
+.tab{flex:none;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;cursor:pointer;border-radius:8px 8px 0 0}
+.tab:hover{color:var(--ink);background:var(--accs)}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc)}
+#xvb{margin-left:auto}
+header .acct{font-size:11.5px;margin:0 auto;padding-top:2px;padding-bottom:5px;line-height:1.3;opacity:.85}
+header .warnnote{opacity:1;font-size:12.5px}
+.card,.exam,.tile,.chart{border-radius:12px}
+.card{box-shadow:0 1px 2px rgba(30,29,26,.05);transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,29,26,.10)}
+.exam{box-shadow:0 1px 3px rgba(30,29,26,.05)}
+.btn{border-radius:10px;transition:transform .12s,box-shadow .12s,filter .12s}
+.btn:hover{filter:brightness(1.07);box-shadow:0 2px 8px rgba(30,29,26,.15)}
+.btn.sec:hover{filter:none;border-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:480px){.cname{display:none}.exam{padding:18px}main{padding:14px}h1{font-size:17px}.tab{padding:8px 9px;font-size:13px}}
+/* v25: Fortschritt */
+.greet{margin:0 0 4px;color:var(--mute)}
+.heat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;overflow-x:auto;max-width:100%}
+.heat svg{display:block}
+.hl{font-size:11px;color:var(--mute);margin-top:6px}
+.subbars{display:grid;gap:10px}
+.sb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.sb b{font-size:14px}.sb .pc{font-size:13px;color:var(--mute);text-align:right}
+.sb .trk{grid-column:1/-1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.sb .trk i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.sb .btn{grid-column:1/-1;justify-self:start;padding:6px 14px;font-size:13px}
+
+.lock{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px;text-align:center;max-width:520px;margin:18px auto}
+.lock h2{font-family:'Source Serif 4',serif;font-size:21px;margin:0 0 8px}.lock p{margin:6px 0;overflow-wrap:anywhere}.lock .em{display:inline-block;background:var(--accs);color:var(--acc);font-weight:600;padding:6px 12px;border-radius:8px;margin-top:6px}
+.prow{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fff}
+.prow .ph{display:flex;gap:10px;align-items:center;min-width:0}
+.prow .pav{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.prow .pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.prow .pi{min-width:0;flex:1}.prow .pi b,.prow .pi small{display:block;overflow-wrap:anywhere}.prow .pi small{color:var(--mute);font-size:12px}
+.prow .chk{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0}.prow .chk label{display:flex;align-items:center;gap:6px;font-size:14px}
+.prow .pb{display:flex;flex-wrap:wrap;gap:8px}.prow .pb .btn{padding:8px 14px}
+.padd{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.padd input{flex:1 1 180px;min-width:0}
+.ahint{background:#faf8f3;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--mute);font-size:14px;margin:12px 0}
+.aerr{background:var(--bads);color:var(--bad);border-radius:8px;padding:10px 12px;margin:12px 0}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:6px;padding:1px 6px;background:#eee9dc;color:var(--mute);margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
-<header>
-<h1>Adrians Lernplattform</h1>
-<p class="sub">Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt <small class="ver">v24</small> <a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></p>
-<p id="acct" class="acct">Verbinde …</p><button id="xvb" class="btn sec xvb" type="button">🧩 Auseinandernehmen (3D)</button> <button id="gl" class="btn sec" style="display:none;margin:0 0 10px">Mit Google anmelden</button><p id="note" class="acct warnnote" style="display:none"></p>
+<header id="top">
+<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v26</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
+<div class="chip" id="chip"><span id="av" class="av" style="display:none"></span><span id="cname" class="cname"></span><button id="gl" class="btn sec" style="display:none">Mit Google anmelden</button></div></div>
+<div class="tabs" id="tabs" role="tablist"><button type="button" class="tab" id="tabF" role="tab">📚 Fächer</button><button type="button" class="tab" id="tabP" role="tab">📈 Fortschritt</button><button type="button" class="tab" id="tabA" role="tab" style="display:none">🛠️ Admin</button><button id="xvb" class="tab xvb" type="button">🧩 3D</button></div>
+<p id="acct" class="acct">Verbinde …</p><p id="note" class="acct warnnote" style="display:none"></p>
 </header>
 <div id="xvo" role="dialog" aria-modal="true" aria-label="Seite in 3D auseinandergenommen"><div id="xvs"></div><button id="xvx" class="btn sec" type="button" aria-label="Schliessen">✕ Schliessen</button><div id="xvhint">Ziehen zum Drehen · Scrollen oder Regler zum Auseinanderziehen</div><div id="xvbar"><button id="xvt" class="btn" type="button">Zusammenbauen</button><label>Abstand <input id="xvr" type="range" min="0" max="100" value="100" aria-label="Abstand der Ebenen"></label></div></div>
 <div id="dlg"></div>
@@ -2979,6 +3032,13 @@ function newId(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}r
 let toastT=null;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4000)}
 function setAcct(s){$('acct').textContent=s}
+let curUser=null;
+function setUser(u){curUser=u||null;const av=$('av'),nm=$('cname');
+ if(!u){av.style.display='none';av.innerHTML='';nm.textContent='';return}
+ const full=String(u.displayName||u.email||'Du'),first=full.split(/\s+/)[0];nm.textContent=first;av.style.display='inline-flex';av.title=full;
+ const ini=esc((first[0]||'D').toUpperCase());
+ if(u.photoURL){av.innerHTML='';const im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=()=>{av.innerHTML=ini};im.onload=()=>{av.innerHTML='';av.appendChild(im)};im.src=u.photoURL;av.textContent=first[0]?first[0].toUpperCase():'D'}
+ else av.textContent=first[0]?first[0].toUpperCase():'D'}
 function setNote(s){$('note').textContent=s;syncBanner()}
 async function saveAttempt(rec){
  if(dbc&&uidc){try{await dbc.collection('progress/'+uidc+'/attempts').doc(rec.id).set(rec);
@@ -3017,34 +3077,106 @@ function attach(db,uid,label){
  if(loc.length){(async()=>{const ok=new Set();
   for(const a of loc){try{await db.collection(path).doc(a.id).set(a);ok.add(a.id)}catch(e){}}
   writeLocal(readLocal().filter(a=>a&&a.id&&!ok.has(a.id)));redraw()})()}}
+
+// ---- Zugriff pro Person (v26) ----
+let acl=null,authWait=true,fsD=null,fsR=null,accUnsub=null,authTok=0;
+const isVisible=id=>!acl||acl.admin||acl.subjects.has(id);
+const visAtt=a=>!a||!a.subject||isVisible(a.subject);
+const escA=x=>esc(x).replace(/"/g,'&quot;');
+function applyAcl(){
+ $('tabA').style.display=(acl&&acl.admin)?'':'none';
+ if(isRunning())return;
+ if(view==='admin'){if(acl&&acl.admin){draw()}else if(!authWait&&!(acl&&acl.loading)){nav('start')}else draw();return}
+ if(view==='fach'||view==='intro'||view==='learn'||view==='ueb'||view==='drill'){if(SUBJECTS[curS]&&!isVisible(SUBJECTS[curS].id)){nav('start');return}}
+ draw()}
+async function startAccess(u){
+ const tok=++authTok;if(accUnsub){try{accUnsub()}catch(e){}accUnsub=null}
+ const D=fsD,fs=fsR,em=String(u.email||'').toLowerCase();
+ acl={admin:false,subjects:new Set(),loading:true,email:em};applyAcl();
+ try{await D.setDoc(D.doc(fs,'members',u.uid),{email:em,name:u.displayName||'',photo:u.photoURL||'',lastSeen:D.serverTimestamp()},{merge:true})}catch(e){}
+ if(tok!==authTok)return;
+ let adm=false;
+ if(em){try{const r=await D.getDoc(D.doc(fs,'admins',em));adm=!!r.exists()}catch(e){}}
+ if(tok!==authTok)return;
+ if(adm){acl={admin:true,subjects:new Set(),loading:false,email:em};applyAcl();return}
+ if(!em){acl={admin:false,subjects:new Set(),loading:false,email:''};applyAcl();return}
+ try{accUnsub=D.onSnapshot(D.doc(fs,'access',em),snap=>{if(tok!==authTok)return;
+   const d=snap.exists()?snap.data():null;
+   acl={admin:false,subjects:new Set(Array.isArray(d&&d.subjects)?d.subjects:[]),loading:false,email:em};applyAcl()},
+  err=>{if(tok!==authTok)return;acl={admin:false,subjects:new Set(),loading:false,err:true,email:em};applyAcl()})}
+ catch(e){acl={admin:false,subjects:new Set(),loading:false,err:true,email:em};applyAcl()}}
+function stopAccess(){adm.loaded=false;adm.rows=[];authTok++;if(accUnsub){try{accUnsub()}catch(e){}accUnsub=null}acl=null;applyAcl()}
+// Admin-Ansicht
+let adm={loading:false,err:null,rows:[],q:0};
+const dtOf=v=>{try{const d=v&&v.toDate?v.toDate():v?new Date(v):null;return d&&!isNaN(d)?d:null}catch(e){return null}};
+async function loadAdmin(){
+ const q=++adm.q;adm.loading=true;adm.err=null;
+ try{const D=fsD,fs=fsR;const [m,a]=await Promise.all([D.getDocs(D.collection(fs,'members')),D.getDocs(D.collection(fs,'access'))]);
+  if(q!==adm.q)return;
+  const map=new Map();
+  m.docs.forEach(d=>{const x=d.data()||{},e=String(x.email||'').toLowerCase();if(!e)return;const o=map.get(e)||{email:e};o.name=x.name||o.name||'';o.photo=x.photo||'';const t=dtOf(x.lastSeen);if(t&&(!o.seen||t>o.seen))o.seen=t;map.set(e,o)});
+  a.docs.forEach(d=>{const x=d.data()||{},e=String(d.id||'').toLowerCase();if(!e)return;const o=map.get(e)||{email:e};o.has=true;o.subjects=Array.isArray(x.subjects)?x.subjects:[];if(!o.name)o.name=x.name||'';map.set(e,o)});
+  const me=acl&&acl.email;
+  adm.rows=[...map.values()].filter(r=>r.email!==me).map(r=>Object.assign({subjects:[]},r)).sort((x,y)=>(x.has?1:0)-(y.has?1:0)||(x.name||x.email).localeCompare(y.name||y.email));
+ }catch(e){if(q!==adm.q)return;adm.err=(e&&e.code==='permission-denied')?'Keine Berechtigung – sind die Firestore-Regeln aktualisiert?':'Laden hat nicht geklappt ('+((e&&e.code)||'Fehler')+')'}
+ adm.loading=false;if(view==='admin')drawAdmin()}
+function drawAdmin(){
+ if(!(acl&&acl.admin)){main.innerHTML=`<div class="lock"><h2>Einen Moment …</h2></div>`;return}
+ if(!adm.loaded){adm.loaded=true;loadAdmin()}
+ let h=`<div class="exam"><h2>Personen &amp; Fächer</h2><div class="ahint">Admins sehen immer alle Fächer. Neue Fächer für deinen Bruder oder Freundin baut Claude ein – danach hier zuweisen.</div>`;
+ if(adm.err)h+=`<div class="aerr">${esc(adm.err)}</div>`;
+ h+=`<h3 class="sec">Person hinzufügen</h3><div class="padd"><input type="text" id="ae" inputmode="email" autocomplete="off" placeholder="E-Mail (Google-Konto)" aria-label="E-Mail"><input type="text" id="an" autocomplete="off" placeholder="Name (optional)" aria-label="Name"><button class="btn" id="aa" type="button">Hinzufügen</button></div>`;
+ h+=`<h3 class="sec">Personen</h3>`;
+ if(adm.loading&&!adm.rows.length)h+=`<p class="none">Lade …</p>`;
+ else if(!adm.rows.length)h+=`<p class="none">Noch niemand. Wer sich anmeldet, erscheint hier.</p>`;
+ adm.rows.forEach((r,i)=>{const nm=r.name||r.email,ini=esc((nm[0]||'?').toUpperCase());
+  h+=`<div class="prow" data-i="${i}"><div class="ph"><span class="pav">${ini}${r.photo?`<img src="${escA(r.photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div class="pi"><b>${esc(nm)}${r.has?'':'<span class="tag">neu – ohne Fächer</span>'}</b><small>${esc(r.email)} · ${r.seen?'zuletzt '+esc(r.seen.toLocaleDateString('de-CH')+' '+r.seen.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})):'noch nie angemeldet'}</small></div></div>
+  <div class="chk">${SUBJECTS.map(S=>`<label><input type="checkbox" value="${escA(S.id)}"${r.subjects.includes(S.id)?' checked':''}> ${esc(S.name)}</label>`).join('')}</div>
+  <div class="pb"><button class="btn sv" type="button">Speichern</button>${r.has?'<button class="btn sec rm" type="button">Entfernen</button>':''}</div></div>`});
+ h+=`</div>`;main.innerHTML=h;
+ const D=fsD,fs=fsR;
+ const perm=e=>toast((e&&e.code==='permission-denied')?'Keine Berechtigung – sind die Firestore-Regeln aktualisiert?':'Speichern hat nicht geklappt');
+ $('aa').onclick=async()=>{const e=$('ae').value.trim().toLowerCase(),n=$('an').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('Bitte eine gültige E-Mail eingeben');return}
+  try{await D.setDoc(D.doc(fs,'access',e),{subjects:[],name:n,updatedAt:D.serverTimestamp()},{merge:true});toast('Hinzugefügt');loadAdmin()}catch(x){perm(x)}};
+ main.querySelectorAll('.prow').forEach(row=>{const r=adm.rows[+row.dataset.i];
+  row.querySelector('.sv').onclick=async()=>{const sub=[...row.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+   try{await D.setDoc(D.doc(fs,'access',r.email),{subjects:sub,name:r.name||'',updatedAt:D.serverTimestamp()});toast('Gespeichert');r.has=true;r.subjects=sub;loadAdmin()}catch(x){perm(x)}};
+  const rm=row.querySelector('.rm');
+  if(rm)rm.onclick=()=>modal('Zugriff für '+esc(r.email)+' wirklich entfernen? Die Person sieht danach keine Fächer mehr.','Entfernen','Abbrechen',async()=>{
+   try{await D.deleteDoc(D.doc(fs,'access',r.email));toast('Entfernt');loadAdmin()}catch(x){perm(x)}})})}
 // Google-Login mit Firebase (für die Version ausserhalb von Claude, z. B. GitHub Pages)
 async function connectFirebase(){
+ authWait=true;
  const off=()=>{setAcct('Nicht angemeldet – Fortschritt nur auf diesem Gerät gespeichert');redraw()};
  let A,U,D;
  try{const b='https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-';[A,U,D]=await Promise.all(['app','auth','firestore'].map(m=>import(b+m+'.js')))}
- catch(e){off();return}
- const app=A.initializeApp(FIREBASE_CONFIG),auth=U.getAuth(app),fs=D.initializeFirestore(app,{ignoreUndefinedProperties:true});
+ catch(e){authWait=false;off();applyAcl();return}
+ fsD=D;
+ const app=A.initializeApp(FIREBASE_CONFIG),auth=U.getAuth(app),fs=D.initializeFirestore(app,{ignoreUndefinedProperties:true});fsR=fs;
  const db={collection:p=>({
    doc:id=>({set:rec=>D.setDoc(D.doc(fs,p+'/'+id),rec)}),
    onSnapshot:(ok,err)=>D.onSnapshot(D.collection(fs,p),ok,err)})};
  const gb=$('gl');gb.style.display='';
  gb.onclick=()=>auth.currentUser?U.signOut(auth):U.signInWithPopup(auth,new U.GoogleAuthProvider()).catch(e=>toast('Anmelden hat nicht geklappt ('+(e.code||'Fehler')+')'));
  U.onAuthStateChanged(auth,u=>{
-   if(!u){detach();gb.textContent='Mit Google anmelden';off();return}
-   gb.textContent='Abmelden';
+   authWait=false;
+   if(!u){stopAccess();detach();gb.textContent='Mit Google anmelden';setUser(null);off();return}
+   gb.textContent='Abmelden';setUser(u);startAccess(u);
    attach(db,u.uid,'Angemeldet als '+(u.displayName||u.email||'Du')+' – dein Fortschritt wird in deinem Google-Konto gespeichert');
  });
 }
 async function connect(){
  setAcct('Verbinde …');
  if(!(window.claude&&window.claude.use)){return connectFirebase()}
+ authWait=false;applyAcl();
  const r=await Promise.all([cu('db'),cu('user')]);const db=r[0],user=r[1];
  let uid=null,me=null;
  try{if(user)uid=await user.id()}catch(e){uid=null}
  try{if(user&&uid)me=await user.me()}catch(e){me=null}
  if(!(db&&uid)){setAcct('Nicht angemeldet – Fortschritt nur auf diesem Gerät gespeichert');redraw();return}
  const nm=(me&&me.name)?String(me.name):'Du';
- attach(db,uid,'Angemeldet als '+nm+' – dein Fortschritt wird in deinem Claude-Konto gespeichert');}
+ attach(db,uid,'Angemeldet als '+nm+' – dein Fortschritt wird in deinem Claude-Konto gespeichert');setUser({displayName:nm});}
 
 // ---- Zustand ----
 let learnSec=null,view='start',curS=0,cur=0,run=null,timerId=null,pendingNav=null,progFilter='all';
@@ -3054,31 +3186,37 @@ function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 function modal(msg,yes,no,onYes){const d=$('dlg');d.innerHTML=`<div class="box"><p>${msg}</p><button class="btn" id="dy">${yes}</button><button class="btn sec" id="dn">${no}</button></div>`;d.classList.add('on');
  $('dy').onclick=()=>{d.classList.remove('on');onYes()};$('dn').onclick=()=>d.classList.remove('on');}
 function isRunning(){return view==='run'&&run&&!run.graded}
-const hashFor=(v,s,i)=>v==='learn'?'#'+SUBJECTS[s].id+'/theorie':v==='fach'?'#'+SUBJECTS[s].id:v==='intro'||v==='run'?'#'+SUBJECTS[s].id+'/'+(i+1):v==='prog'?'#fortschritt':'';
-function nav(target,si,idx){ // target: 'start' | 'fach' | 'intro' | 'prog' | 'learn'
+const hashFor=(v,s,i)=>v==='learn'?'#'+SUBJECTS[s].id+'/theorie':v==='fach'?'#'+SUBJECTS[s].id:v==='intro'||v==='run'?'#'+SUBJECTS[s].id+'/'+(i+1):v==='prog'?'#fortschritt':v==='admin'?'#admin':'';
+function nav(target,si,idx){ // target: 'start' | 'fach' | 'intro' | 'prog' | 'learn' | 'admin'
+ if(!(acl&&acl.admin)&&target==='admin'&&!authWait){target='start';si=null}
+ else if(si!=null&&SUBJECTS[si]&&!isVisible(SUBJECTS[si].id)&&target!=='prog'&&target!=='admin'){target='start';si=null}
  const go=()=>{stopTimer();run=null;view=target;if(si!=null)curS=si;if(target==='intro')cur=idx;learnSec=target==='learn'?(idx||null):null;
   setHash(hashFor(target,curS,cur));$('dlg').classList.remove('on');draw();window.scrollTo(0,0)};
  if(isRunning())modal('Die Prüfung läuft noch. Wenn du jetzt gehst, gehen deine Antworten verloren. Wirklich verlassen?','Verlassen','Weiter prüfen',go);
  else go();}
-function parseHash(h){if(h==='#fortschritt')return['prog'];
+function parseHash(h){if(h==='#fortschritt')return['prog'];if(h==='#admin')return['admin'];
  {const t=/^#([a-z0-9_-]+)\/theorie$/.exec(h||'');if(t){const si=SUBJECTS.findIndex(s=>s.id===t[1]);if(si>=0&&SUBJECTS[si].learn)return['learn',si]}}
  const m=/^#([a-z0-9_-]+)(?:\/(\d+))?$/.exec(h||'');if(!m)return['start'];
  const si=SUBJECTS.findIndex(s=>s.id===m[1]);if(si<0)return['start'];
  if(m[2]&&SUBJECTS[si].exams[m[2]-1])return['intro',si,m[2]-1];
  return['fach',si];}
 function redraw(){if(view==='start'||view==='fach'||view==='prog')draw()}
-function syncBanner(){$('acct').style.display=view==='run'?'none':'block';const n=$('note');n.style.display=(view!=='run'&&n.textContent)?'block':'none'}
+function syncBanner(){const rn=view==='run';$('acct').style.display=rn?'none':'block';$('tabs').style.display=rn?'none':'flex';$('chip').style.display=rn?'none':'flex';
+ $('tabF').classList.toggle('on',['start','fach','intro','learn','ueb','drill'].includes(view));$('tabP').classList.toggle('on',view==='prog');$('tabA').classList.toggle('on',view==='admin');$('tabA').setAttribute('aria-selected',view==='admin');$('tabA').style.display=(acl&&acl.admin)?'':'none';
+ $('tabF').setAttribute('aria-selected',$('tabF').classList.contains('on'));$('tabP').setAttribute('aria-selected',$('tabP').classList.contains('on'));const n=$('note');n.style.display=(view!=='run'&&n.textContent)?'block':'none'}
 function draw(){$('homeLink').style.display=view==='start'?'none':'inline';syncBanner();
- if(view==='start')drawStart();else if(view==='fach')drawFach();else if(view==='intro')drawIntro();else if(view==='prog')drawProg();else if(view==='learn')drawLearn();else drawRun();}
+ if(view==='start')drawStart();else if(view==='fach')drawFach();else if(view==='intro')drawIntro();else if(view==='prog')drawProg();else if(view==='learn')drawLearn();else if(view==='admin')drawAdmin();else drawRun();}
 // ---- Start ----
 function drawStart(){const at=allAttempts();
+ if(acl&&!acl.admin&&(acl.loading||acl.err||!SUBJECTS.some(s=>isVisible(s.id)))){
+  main.innerHTML=acl.loading?`<div class="lock"><h2>Einen Moment …</h2><p>Deine Freigaben werden geladen.</p></div>`:acl.err?`<div class="lock"><h2>Keine Berechtigung</h2><p>Keine Berechtigung – sind die Firestore-Regeln aktualisiert?</p></div>`:`<div class="lock"><h2>Noch nicht freigeschaltet</h2><p>Dein Konto ist noch nicht freigeschaltet. Adrian muss dir zuerst Fächer zuweisen.</p><p>Sag Adrian diese E-Mail-Adresse:</p><span class="em">${esc(acl.email||'(unbekannt)')}</span></div>`;return}
  let h=`<p class="lead">Wähle ein Fach. Nach jeder abgeschlossenen Prüfung wird dein Ergebnis gespeichert.</p><div class="cards">`;
- SUBJECTS.forEach((s,si)=>{const ps=s.exams.filter(e=>examStatus(e.id,at).pass).length;
+ SUBJECTS.forEach((s,si)=>{if(!isVisible(s.id))return;const ps=s.exams.filter(e=>examStatus(e.id,at).pass).length;
   h+=`<button class="card${ps===s.exams.length&&ps?' done':''}" data-s="${si}"><b>${esc(s.name)}</b><span class="cs">${esc(s.sub)}</span><span class="cm">${s.exams.length} Prüfungen</span><span class="st">${ps} / ${s.exams.length} bestanden</span></button>`});
- h+=`</div><div class="bar" style="margin-top:20px;border-top:0;padding-top:0"><button class="btn" id="pg">Mein Fortschritt</button></div>`;
+ h+=`</div>`;
  main.innerHTML=h;
  main.querySelectorAll('.card').forEach(b=>b.onclick=()=>nav('fach',+b.dataset.s));
- $('pg').onclick=()=>nav('prog');}
+}
 // ---- Fach: Übersicht der Prüfungen ----
 function drawFach(){const at=allAttempts(),S=SUBJECTS[curS];
  let h=`<p class="lead"><b>${esc(S.name)}</b> – Wähle eine Prüfung. Du bekommst zuerst die Lernziele, dann startet die Zeit. Bestanden ist eine Prüfung erst, wenn alles richtig ist – bei Fehlern übst du mit neuen Aufgaben nach.</p><div class="cards">`;
@@ -3262,21 +3400,44 @@ function chartSvg(pcts){
  s+=`<text x="${(lx>W-60?lx+6:lx).toFixed(1)}" y="${(y(lv)-8).toFixed(1)}" text-anchor="${lx>W-60?'end':'middle'}" fill="var(--ink)" font-weight="600">${lv} %</text></svg>`;
  return s;}
 function drawProg(){
- if(progFilter!=='all'&&!SUBJECTS.some(s=>s.id===progFilter))progFilter='all';
- const subs=SUBJECTS.filter(s=>progFilter==='all'||s.id===progFilter);
+ if(progFilter!=='all'&&!SUBJECTS.some(s=>s.id===progFilter&&isVisible(s.id)))progFilter='all';
+ const subs=SUBJECTS.filter(s=>isVisible(s.id)&&(progFilter==='all'||s.id===progFilter));
  const exams=subs.reduce((a,s)=>a.concat(s.exams),[]);
  const ids=new Set(exams.map(e=>e.id));
- const at=allAttempts().filter(a=>progFilter==='all'?true:a.subject===progFilter).sort((a,b)=>dateMs(a)-dateMs(b));
+ const at=allAttempts().filter(visAtt).filter(a=>progFilter==='all'?true:a.subject===progFilter).sort((a,b)=>dateMs(a)-dateMs(b));
  const r0=at.filter(a=>Number(a.round)===0);
  const passedN=exams.filter(e=>at.some(a=>a.examId===e.id&&a.passed===true)).length;
  const avg=r0.length?Math.round(r0.reduce((s,a)=>s+(Number(a.pct)||0),0)/r0.length)+' %':'–';
  const secs=at.reduce((s,a)=>s+(Number(a.durationSec)||0),0);
- let h=`<div class="exam"><h2>Mein Fortschritt</h2>
+ const all=allAttempts().filter(visAtt),DAY=864e5,dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
+ const perDay={};all.forEach(a=>{const m=dateMs(a);if(m)perDay[dk(m)]=(perDay[dk(m)]||0)+1});
+ const td=new Date();td.setHours(12,0,0,0);let streak=0,c=new Date(td);if(!perDay[dk(c)])c=new Date(c.getTime()-DAY);
+ while(perDay[dk(c)]){streak++;c=new Date(c.getTime()-DAY)}
+ const week=all.filter(a=>dateMs(a)>Date.now()-7*DAY).length;
+ const nm=curUser?String(curUser.displayName||curUser.email||'').split(/\s+/)[0]:'';
+ // Heatmap: 12 Wochen, Mo-So
+ const dow=(td.getDay()+6)%7,start0=new Date(td.getTime()-(dow+77)*DAY);let mx=1;
+ for(let w=0;w<12;w++)for(let d=0;d<7;d++){const n=perDay[dk(new Date(start0.getTime()+(w*7+d)*DAY))]||0;if(n>mx)mx=n}
+ let hs=`<svg width="${12*17+22}" height="${7*17+4}" role="img" aria-label="Aktivität der letzten 12 Wochen">`;
+ ['Mo','Mi','Fr'].forEach((l,i)=>{hs+=`<text x="0" y="${i*34+12}" font-size="9" fill="#6b675e">${l}</text>`});
+ for(let w=0;w<12;w++)for(let d=0;d<7;d++){const t=new Date(start0.getTime()+(w*7+d)*DAY);if(t>td)continue;const n=perDay[dk(t)]||0;
+  const lab=String(t.getDate()).padStart(2,'0')+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+t.getFullYear()+': '+n+(n===1?' Versuch':' Versuche');
+  hs+=`<rect x="${22+w*17}" y="${d*17}" width="14" height="14" rx="3" fill="${n?'var(--acc)':'#ebe8e0'}" fill-opacity="${n?(0.25+0.75*n/mx).toFixed(2):1}"><title>${lab}</title></rect>`}
+ hs+='</svg>';
+ const passIds=new Set(all.filter(a=>a.passed===true).map(a=>a.examId));
+ const sbars=subs.map(sj=>{const si=SUBJECTS.indexOf(sj),t=sj.exams.length,ps=sj.exams.filter(e=>passIds.has(e.id)).length,pc=t?Math.round(ps/t*100):0;
+  return `<div class="sb"><b>${esc(sj.name)}</b><span class="pc">${ps} / ${t} · ${pc} %</span><div class="trk" role="progressbar" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></div><button class="btn sec wl" data-s="${si}">Weiterlernen</button></div>`}).join('');
+ let h=`<div class="exam"><h2>Mein Fortschritt</h2><p class="greet">${nm?'Hallo '+esc(nm)+'! ':''}Hier siehst du, wo du stehst.</p>
+ <div class="tiles"><div class="tile"><small>Lernserie</small><b>${streak} ${streak===1?'Tag':'Tage'} 🔥</b></div><div class="tile"><small>Diese Woche</small><b>${week} ${week===1?'Versuch':'Versuche'}</b></div></div>
+ <h3 class="sec" style="margin-top:8px">Aktivität</h3><div class="heat">${hs}<div class="hl">Letzte 12 Wochen · dunkler = mehr Versuche</div></div>
+ <h3 class="sec">Fächer</h3><div class="subbars">${sbars}</div>
  <div class="tiles"><div class="tile"><small>Prüfungen gemacht</small><b>${r0.length}</b></div><div class="tile"><small>Bestanden</small><b>${passedN} / ${exams.length}</b></div><div class="tile"><small>Durchschnitt</small><b>${avg}</b></div><div class="tile"><small>Lernzeit total</small><b>${fmtTotal(secs)}</b></div></div>
- <div class="frow"><label for="pf">Fach:</label><select id="pf"><option value="all">Alle Fächer</option>${SUBJECTS.map(s=>`<option value="${esc(s.id)}"${s.id===progFilter?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
+ <div class="frow"><label for="pf">Fach:</label><select id="pf"><option value="all">Alle Fächer</option>${SUBJECTS.filter(s=>isVisible(s.id)).map(s=>`<option value="${esc(s.id)}"${s.id===progFilter?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div>
  <h3 class="sec">Verlauf pro Prüfung</h3><div class="charts">`;
- exams.forEach(e=>{const l=r0.filter(a=>a.examId===e.id).map(a=>Math.max(0,Math.min(100,Math.round(Number(a.pct)||0))));
-  h+=`<div class="chart"><b>${e.name}</b><small>${l.length?l.length+(l.length===1?' Versuch':' Versuche'):''}</small>${l.length?chartSvg(l):'<p class="none">Noch keine Versuche</p>'}</div>`});
+ let skipN=0;exams.forEach(e=>{const l=r0.filter(a=>a.examId===e.id).map(a=>Math.max(0,Math.min(100,Math.round(Number(a.pct)||0))));
+  if(!l.length){skipN++;return}
+  h+=`<div class="chart"><b>${e.name}</b><small>${l.length+(l.length===1?' Versuch':' Versuche')}</small>${chartSvg(l)}</div>`});
+ if(skipN)h+=`</div><p class="none" style="margin-top:8px">${skipN} weitere Prüfungen noch ohne Versuch.</p><div>`;
  h+=`</div><h3 class="sec">Häufigste Fehlerthemen</h3>`;
  const cnt={};at.forEach(a=>(Array.isArray(a.wrongTopics)?a.wrongTopics:[]).forEach(t=>{t=String(t);cnt[t]=(cnt[t]||0)+1}));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
@@ -3291,6 +3452,8 @@ function drawProg(){
  h+=`<div class="bar"><button class="btn sec" id="bk">Zurück zur Übersicht</button></div></div>`;
  main.innerHTML=h;main.querySelectorAll('.lt').forEach(b=>b.onclick=()=>nav('learn',subjOfLearn(b.dataset.l),b.dataset.l));
  $('pf').onchange=e=>{progFilter=e.target.value;drawProg()};
+ main.querySelectorAll('.wl').forEach(b=>b.onclick=()=>nav('fach',+b.dataset.s));
+ {const hv=main.querySelector('.heat');if(hv)hv.scrollLeft=hv.scrollWidth}
  $('bk').onclick=()=>nav('start');}
 
 // ---------- v20: Übungen – jedes Thema einzeln, leicht und immer leichter ----------
@@ -3405,6 +3568,7 @@ function finishDrill(){drillSave(D.tag,D.firstOk,D.total);const all=D.firstOk===
 
 // ---- Start ----
 $('homeLink').onclick=e=>{e.preventDefault();nav('start')};
+$('tabF').onclick=()=>nav('start');$('tabP').onclick=()=>nav('prog');$('tabA').onclick=()=>nav('admin');
 window.addEventListener('hashchange',()=>{const t=parseHash(location.hash);
  if(isRunning())setHash(hashFor('run',curS,cur));
  nav(t[0],t[1],t[2])});
