@@ -9,7 +9,7 @@
 <meta property="og:description" content="Üben und Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<!-- lernplattform_v28 -->
+<!-- lernplattform_v29 -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -130,7 +130,7 @@ table.hist th{background:#faf8f3;color:var(--mute);font-weight:600}
 table.hist td.c{color:var(--ok);font-weight:700}table.hist td.x{color:var(--bad);font-weight:700}
 .lchips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:0;background:var(--bg);z-index:4}
 .lchips button{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
-.lsec{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:14px;scroll-margin-top:60px}
+.lsec{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:14px;scroll-margin-top:170px}
 .lsec h2{font-family:'Source Serif 4',serif;font-size:22px;margin:0 0 8px}
 .lsec h4{font-size:15px;margin:18px 0 6px}
 .lsec ul,.lsec ol{padding-left:20px;margin:6px 0}
@@ -208,6 +208,11 @@ header .warnnote{opacity:1;font-size:12.5px}
 .btn.sec:hover{filter:none;border-color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:480px){.cname{display:none}.exam{padding:18px}main{padding:14px}h1{font-size:17px}.tab{padding:8px 9px;font-size:13px}}
+/* v29: Zurück-Knopf */
+.bkbar{display:flex;align-items:center;gap:12px;padding-top:6px;padding-bottom:8px;min-width:0}
+#bkb{flex:none;font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--accs);color:var(--acc);cursor:pointer;max-width:100%}
+#bkb:hover{background:var(--acc);color:#fff}
+#crumb{font-size:13px;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* v25: Fortschritt */
 .greet{margin:0 0 4px;color:var(--mute)}
 .heat{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;overflow-x:auto;max-width:100%}
@@ -244,10 +249,11 @@ header .warnnote{opacity:1;font-size:12.5px}
 </head>
 <body>
 <header id="top">
-<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v28</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
+<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v29</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
 <div class="chip" id="chip"><span id="av" class="av" style="display:none"></span><span id="cname" class="cname"></span><button id="gl" class="btn sec" style="display:none">Mit Google anmelden</button></div></div>
 <div class="tabs" id="tabs" role="tablist"><button type="button" class="tab" id="tabF" role="tab">📚 Fächer</button><button type="button" class="tab" id="tabP" role="tab">📈 Fortschritt</button><button type="button" class="tab" id="tabA" role="tab" style="display:none">🛠️ Admin</button></div><button id="xvb" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button>
 <p id="acct" class="acct">Verbinde …</p><p id="note" class="acct warnnote" style="display:none"></p>
+<div class="bkbar" id="bkbar" style="display:none"><button type="button" id="bkb">← Zurück</button><span id="crumb"></span></div>
 </header>
 <div id="xvo" role="dialog" aria-modal="true" aria-label="Seite in 3D auseinandergenommen"><div id="xvs"></div><button id="xvx" class="btn sec" type="button" aria-label="Schliessen">✕ Schliessen</button><div id="xvhint">Ziehen zum Drehen · Scrollen oder Regler zum Auseinanderziehen</div><div id="xvbar"><button id="xvt" class="btn" type="button">Zusammenbauen</button><label>Abstand <input id="xvr" type="range" min="0" max="100" value="100" aria-label="Abstand der Ebenen"></label></div></div>
 <div id="dlg"></div>
@@ -2121,6 +2127,60 @@ Q.q_um=[mc('x + 9 = 15. Welcher Schritt?',['− 9 auf beiden Seiten','+ 9 auf be
  ...[[3,4,5,19],[2,-1,6,13],[5,2,4,22],[4,-6,3,8],[7,1,2,15],[3,-9,8,15]].map(([m,n,x,r])=>mc(`Ist x = ${x} eine Lösung von ${X(m,n)} = ${r}?`,JN,m*x+n===r?'ja':'nein',`einsetzen: ${m} · ${x} ${n<0?'−':'+'} ${Math.abs(n)} = ${m*x+n}`)),
  mc('Was ist eine Gleichung?',['Zwei Terme mit einem = dazwischen','Ein Term mit zwei Variablen','Eine Rechnung ohne ='],'Zwei Terme mit einem = dazwischen')];
 
+// ===== v29: Geometrie (Kap. 1, Winkel, Kap. 4, Kap. 9) =====
+const poly=(pts,l)=>svg(170,140,`<path d="M${pts.map(p=>p.map(r6).join(' ')).join('L')}Z" ${FL} ${LI}/>`,l);
+const reg=(n,r=58)=>Array.from({length:n},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[85+r*Math.cos(a),70+r*Math.sin(a)]});
+const star=Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?25:60;return[85+r*Math.cos(a),72+r*Math.sin(a)]});
+const FIG=[['Quadrat',[[35,20],[135,20],[135,120],[35,120]],4,4],['Rechteck',[[15,35],[155,35],[155,105],[15,105]],2,2],['gleichseitiges Dreieck',reg(3),3,3],['gleichschenkliges Dreieck',[[85,12],[125,128],[45,128]],1,1],['Rhombus',[[85,10],[130,70],[85,130],[40,70]],2,2],['Parallelenviereck',[[45,30],[160,30],[125,110],[10,110]],0,2],['Drachen',[[85,10],[130,50],[85,132],[40,50]],1,1],['gleichschenkliges Trapez',[[50,30],[120,30],[155,110],[15,110]],1,1],['regelmässiges Fünfeck',reg(5),5,5],['regelmässiges Sechseck',reg(6),6,6],['regelmässiges Achteck',reg(8),8,8],['fünfzackiger Stern',star,5,5]];
+Q.y_ach=FIG.map(([n,p,a])=>nz(`Wie viele Symmetrieachsen hat diese Figur? (${n})`+poly(p,n),a,a?'so viele Faltlinien, bei denen beide Hälften genau aufeinanderpassen':'schräg verschoben: keine Faltlinie passt'));
+Q.y_dreh=FIG.filter(f=>f[3]>1).map(([n,p,,d])=>nz(`Um wie viel Grad muss man die Figur mindestens drehen, bis sie wieder genau gleich aussieht? (${n})`+poly(p,n),360/d,`360° : ${d}`,'°'));
+const git=(x,y,ex,l)=>{const s=20,p=n=>18+n*s,q=n=>186-n*s;let g='';for(let k=0;k<=10;k++)g+=`<line x1="${p(k)}" x2="${p(k)}" y1="${q(8)}" y2="${q(0)}" stroke="#e2ded4"/>`+(k<=8?`<line x1="${p(0)}" x2="${p(10)}" y1="${q(k)}" y2="${q(k)}" stroke="#e2ded4"/><text x="12" y="${q(k)+3}" text-anchor="end" font-size="9">${k}</text>`:'')+`<text x="${p(k)}" y="199" text-anchor="middle" font-size="9">${k}</text>`;
+ return svg(230,206,g+ex(p,q)+`<circle cx="${p(x)}" cy="${q(y)}" r="5" fill="#1f5f8b"/><text x="${p(x)+7}" y="${q(y)-5}" font-weight="700" fill="#1f5f8b">P</text>`,l)};
+const RO='stroke="#b23b2e" stroke-width="2.5"';
+const pk=(q,x,y,e)=>tx(q,['/','|',';',','].flatMap(t=>[`(${x}${t}${y})`,`${x}${t}${y}`]).flatMap(a=>[a,"P'"+a,'P'+a]),{m:1,ci:1,e});
+const achse=(x,y,s,m)=>git(x,y,(p,q)=>s?`<line x1="${p(m)}" x2="${p(m)}" y1="${q(8)}" y2="${q(0)}" ${RO}/>`:`<line x1="${p(0)}" x2="${p(10)}" y1="${q(m)}" y2="${q(m)}" ${RO}/>`,'Gitter mit Punkt P und roter Spiegelachse');
+const zent=(x,y,a,b)=>git(x,y,(p,q)=>`<path d="M${p(a)-5} ${q(b)-5}l10 10m0 -10l-10 10" ${RO}/><text x="${p(a)+8}" y="${q(b)-6}" font-weight="700" fill="#b23b2e">Z</text>`,'Gitter mit Punkt P und Zentrum Z');
+Q.y_sp=[[2,3,1,5],[1,6,1,4],[7,2,1,5],[4,5,1,6],[8,7,1,5],[3,1,0,4],[6,7,0,4],[2,5,0,4],[9,2,0,3],[3,4,1,3]].map(([x,y,s,m])=>pk('P wird an der roten Achse gespiegelt. Welche Koordinaten hat P’? Schreibe so: (x/y)'+achse(x,y,s,m),s?2*m-x:x,s?y:2*m-y,`gleicher Abstand auf der anderen Seite: ${s?`x = ${m} ${m>=x?'+':'−'} ${Math.abs(m-x)}`:`y = ${m} ${m>=y?'+':'−'} ${Math.abs(m-y)}`}`));
+Q.y_pu=[[2,3,5,4],[1,6,4,5],[7,2,5,3],[8,7,5,4],[3,1,4,4],[6,5,5,4],[2,7,5,4],[9,3,6,4]].map(([x,y,a,b])=>pk('P wird am Punkt Z gespiegelt (Punktspiegelung). Welche Koordinaten hat P’? Schreibe so: (x/y)'+zent(x,y,a,b),2*a-x,2*b-y,'von P nach Z gehen und den gleichen Weg nochmals'));
+Q.y_ei=many(['richtig','falsch'],[['Bei der Achsenspiegelung bleiben alle Strecken gleich lang.','richtig'],['Bei der Achsenspiegelung ändert sich der Umlaufsinn (die Figur ist seitenverkehrt).','richtig','wie im Spiegel'],['Ein Punkt auf der Spiegelachse bleibt am gleichen Ort.','richtig'],['Die Verbindung von P zu P’ steht senkrecht auf der Spiegelachse.','richtig'],['Eine Punktspiegelung ist dasselbe wie eine Drehung um 180°.','richtig'],['Eine Punktspiegelung ist dasselbe wie eine Drehung um 90°.','falsch','es sind 180°'],['Das Zentrum Z liegt genau in der Mitte zwischen P und P’.','richtig'],['Beim Spiegeln werden die Winkel doppelt so gross.','falsch','Winkel bleiben gleich'],['Jedes Parallelenviereck hat zwei Symmetrieachsen.','falsch','nur Spezialfälle wie Rechteck und Rhombus'],['Ein Kreis hat unendlich viele Symmetrieachsen.','richtig','jede Gerade durch den Mittelpunkt'],['Eine Figur, die nach 180° gleich aussieht, ist punktsymmetrisch.','richtig']]);
+
+// Winkel
+const pol=(cx,cy,r,g)=>[r6(cx+r*Math.cos(g*Math.PI/180)),r6(cy-r*Math.sin(g*Math.PI/180))];
+const wsv=g=>{const a=pol(90,80,70,0),b=pol(90,80,70,g),c=pol(90,80,24,0),d=pol(90,80,24,g);return svg(180,160,`<path d="M90 80L${c}A24 24 0 ${g>180?1:0} 0 ${d}Z" fill="#e6eff6" stroke="#b23b2e" stroke-width="1.5"/><path d="M${a}L90 80L${b}" fill="none" ${LI}/>`,'ein Winkel, rot markiert')};
+const ART=['spitz','recht','stumpf','gestreckt','überstumpf'];
+const art=g=>g<90?'spitz':g===90?'recht':g<180?'stumpf':g===180?'gestreckt':'überstumpf';
+Q.w_art=[35,90,120,180,250,70,155,310,15,100].map(g=>mc('Welche Winkelart ist rot markiert?'+wsv(g),ART,art(g),`${g}°`)).concat([89,91,179,200,45].map(g=>mc(`Ein Winkel misst ${g}°. Welche Art ist das?`,ART,art(g))));
+const kr=(g,wo)=>{const L=(d)=>`M${pol(110,75,100,d)}L${pol(110,75,100,d+180)}`,m=g/2,t={n:180-(180-g)/2,s:180+m}[wo],A=pol(110,75,34,m),B=pol(110,75,34,t);return svg(220,150,`<path d="${L(0)}${L(g)}" ${LI} fill="none"/><text x="${A[0]}" y="${A[1]+4}" text-anchor="middle">${g}°</text><text x="${B[0]}" y="${B[1]+4}" text-anchor="middle" font-weight="700" fill="#b23b2e" font-size="15">β</text>`,`Zwei Geraden schneiden sich, ein Winkel ist ${g} Grad`)};
+Q.w_neb=[[40,'n'],[65,'s'],[110,'n'],[125,'s'],[72,'n'],[58,'s'],[95,'n'],[134,'n'],[48,'s'],[81,'n'],[102,'s'],[137,'n']].map(([g,w])=>nz('Wie gross ist β (in Grad)?'+kr(g,w),w==='n'?180-g:g,w==='n'?`Nebenwinkel: 180° − ${g}°`:'Scheitelwinkel sind gleich gross','°'));
+const dw=(a,b)=>{const R=Math.PI/180,c=180-a-b;let ac=Math.sin(b*R)/Math.sin(c*R),h=ac*Math.sin(a*R),cx=ac*Math.cos(a*R),l=Math.min(0,cx),r=Math.max(1,cx),k=Math.min(190/(r-l),125/h);const P=[[0,0],[1,0],[cx,h]].map(([x,y])=>[r6(15+(x-l)*k),r6(145-y*k)]),M=[0,1].map(i=>(P[0][i]+P[1][i]+P[2][i])/3);
+ const T=P.map((p,i)=>{const d=[0,1].map(j=>P.map(o=>o[j]-p[j])),u=[0,0];[0,1,2].filter(j=>j!==i).forEach(j=>{const v=[P[j][0]-p[0],P[j][1]-p[1]],n=Math.hypot(...v);u[0]+=v[0]/n;u[1]+=v[1]/n});const n=Math.hypot(...u),w=[a,b,c][i],s=w<45?40:26;return[p[0]+u[0]/n*s,p[1]+u[1]/n*s+4]});
+ return svg(220,155,`<path d="M${P.join('L')}Z" ${FL} ${LI}/>`+[a+'°',b+'°','γ'].map((t,i)=>`<text x="${r6(T[i][0])}" y="${r6(T[i][1])}" text-anchor="middle" ${i===2?'font-weight="700" fill="#b23b2e" font-size="15"':''}>${t}</text>`).join(''),`Dreieck mit den Winkeln ${a} Grad und ${b} Grad, gesucht ist Gamma`)};
+Q.w_dr=[[60,70],[45,90],[50,50],[35,80],[90,30],[62,58],[40,75],[105,35],[55,85],[48,67],[72,72],[38,64]].map(([a,b])=>nz('Wie gross ist γ (in Grad)?'+dw(a,b),180-a-b,`180° − ${a}° − ${b}°`,'°'));
+Q.w_vi=[[90,90,110],[80,100,75],[120,60,95],[70,85,130],[105,105,75]].map(([a,b,c])=>nz(`In einem Viereck sind drei Winkel ${a}°, ${b}° und ${c}° gross. Wie gross ist der vierte (in Grad)?`,360-a-b-c,`360° − ${a+b+c}°`,'°'))
+ .concat([40,70,100,56].map(s=>nz(`Ein gleichschenkliges Dreieck hat an der Spitze einen Winkel von ${s}°. Wie gross ist jeder der beiden Basiswinkel (in Grad)?`,(180-s)/2,`(180° − ${s}°) : 2`,'°')),[65,35,72].map(b=>nz(`Ein gleichschenkliges Dreieck hat Basiswinkel von je ${b}°. Wie gross ist der Winkel an der Spitze (in Grad)?`,180-2*b,`180° − 2 · ${b}°`,'°')));
+
+// Kap. 4: Körper
+const KO=[['Würfel',8,12,6],['Quader',8,12,6],['dreiseitiges Prisma',6,9,5],['fünfseitiges Prisma',10,15,7],['sechsseitiges Prisma',12,18,8],['Pyramide mit quadratischer Grundfläche',5,8,5],['Tetraeder',4,6,4],['Oktaeder',6,12,8]];
+Q.k_ek=KO.flatMap(([n,e,k,f])=>[nz(`Wie viele Ecken hat dieser Körper: ${n}?`,e),nz(`Wie viele Kanten hat dieser Körper: ${n}?`,k),nz(`Wie viele Flächen hat dieser Körper: ${n}?`,f)].map(i=>Object.assign(i,{e:`${e} Ecken, ${k} Kanten, ${f} Flächen`})));
+Q.k_eu=[[8,6],[6,5],[10,7],[5,5],[12,8],[4,4],[6,8],[7,7],[9,9],[14,9]].map(([e,f])=>nz(`Ein Körper (Polyeder) hat ${e} Ecken und ${f} Flächen. Wie viele Kanten hat er?`,e+f-2,`Euler: E + F − K = 2, also K = ${e} + ${f} − 2`));
+const NETZ=[['.#..','####','.#..'],['#...','####','#...'],['#...','####','...#'],['.#..','####','#...'],['##..','.##.','..##'],['###..','..###'],['####','##..'],['#####','#....'],['.##.','####'],['###','###'],['#..#','####'],['##...','.####'],['#...','####','..#.'],['.#..','####','..#.'],['##..','.###','.#..']];
+const zell=n=>n.flatMap((r,y)=>[...r].map((c,x)=>c==='#'?[x,y]:0).filter(Boolean));
+const istNetz=n=>{const C=zell(n),S=new Set(C.map(String)),F={},seen=new Set(),q=[[C[0],[0,1,2,3,4,5]]];seen.add(String(C[0])); // Würfel abrollen: [unten,oben,N,S,O,W]
+ while(q.length){const [[x,y],o]=q.pop();F[o[0]]=1;const [u,b,N,Z,O,W]=o;[[x+1,y,[O,W,N,Z,b,u]],[x-1,y,[W,O,N,Z,u,b]],[x,y-1,[N,Z,b,u,O,W]],[x,y+1,[Z,N,u,b,O,W]]].forEach(([a,c,p])=>{const k=a+','+c;if(S.has(k)&&!seen.has(k)){seen.add(k);q.push([[a,c],p])}})}return Object.keys(F).length===6};
+Q.k_net=NETZ.map(n=>mc('Kann man daraus einen Würfel falten?'+svg(24*Math.max(...n.map(r=>r.length))+4,24*n.length+4,zell(n).map(([x,y])=>`<rect x="${2+24*x}" y="${2+24*y}" width="24" height="24" ${FL} ${LI}/>`).join(''),'sechs zusammenhängende Quadrate'),JN,istNetz(n)?'ja':'nein',istNetz(n)?'alle 6 Flächen kommen genau einmal vor':'beim Falten liegen zwei Quadrate übereinander'));
+const BAU=[[[2,1],[1,1]],[[3,2],[1,0]],[[3,1,2],[1,1,1]],[[2,0,1],[2,1,1]],[[1,2,3],[0,1,2]],[[4,2],[2,1]]];
+const bau=b=>svg(34*b[0].length+20,34*b.length+30,b.map((r,y)=>r.map((n,x)=>`<rect x="${10+34*x}" y="${4+34*y}" width="34" height="34" fill="${n?'#e6eff6':'#fff'}" ${LI}/><text x="${27+34*x}" y="${26+34*y}" text-anchor="middle" font-size="15">${n}</text>`).join('')).join('')+`<text x="${10+17*b[0].length}" y="${24+34*b.length}" text-anchor="middle" fill="#b23b2e">vorne</text>`,'Bauplan eines Würfelkörpers von oben');
+Q.k_bau=BAU.flatMap(b=>[nz('Bauplan von oben (die Zahl sagt, wie viele Würfel übereinander stehen). Aus wie vielen Würfeln besteht der Körper?'+bau(b),b.flat().reduce((x,y)=>x+y,0),b.flat().join(' + ')),nz('Bauplan von oben. Wie viele Quadrate siehst du, wenn du von vorne schaust?'+bau(b),b[0].map((_,x)=>Math.max(...b.map(r=>r[x]))).reduce((x,y)=>x+y,0),'pro Spalte zählt nur der höchste Turm: '+b[0].map((_,x)=>Math.max(...b.map(r=>r[x]))).join(' + '))]);
+
+// Kap. 9: Oberfläche und Volumen
+const qd=(a,b,c)=>svg(240,140,`<path d="M20 45H150V115H20Z" ${FL} ${LI}/><path d="M20 45L55 15H185L150 45ZM150 45L185 15V85L150 115Z" ${FL} ${LI}/><text x="85" y="132" text-anchor="middle">${a} cm</text><text x="172" y="112">${b} cm</text><text x="190" y="52">${c} cm</text>`,`Quader ${a} mal ${b} mal ${c} cm`);
+const QU=[[5,3,4],[10,4,2],[6,5,3],[8,2,5],[7,4,3],[12,5,2],[9,3,3],[10,6,5],[4,2.5,6],[20,5,3]];
+Q.o_vo=QU.map(([a,b,c])=>nz('Volumen des Quaders in cm³?'+qd(a,b,c),a*b*c,`${a} · ${b} · ${c}`,'cm³'));
+Q.o_ob=QU.map(([a,b,c])=>nz('Oberflächeninhalt des Quaders in cm²?'+qd(a,b,c),2*(a*b+a*c+b*c),`2 · (${r6(a*b)} + ${r6(a*c)} + ${r6(b*c)})`,'cm²'));
+Q.o_wu=[2,3,4,5,6,10].flatMap(s=>[nz(`Ein Würfel hat die Kantenlänge ${s} cm. Wie gross ist sein Volumen (cm³)?`,s**3,`${s} · ${s} · ${s}`,'cm³'),nz(`Ein Würfel hat die Kantenlänge ${s} cm. Wie gross ist sein Oberflächeninhalt (cm²)?`,6*s*s,`6 · ${s*s}`,'cm²')]);
+Q.o_rk=[[60,5,4],[72,6,3],[120,8,5],[210,7,6],[90,9,5]].map(([V,a,b])=>nz(`Ein Quader hat V = ${V} cm³, ist ${a} cm lang und ${b} cm breit. Wie hoch ist er (cm)?`,V/a/b,`${V} : (${a} · ${b})`,'cm')).concat([[8,2],[27,3],[125,5],[1000,10]].map(([V,s])=>nz(`Ein Würfel hat das Volumen ${gr(V)} cm³. Wie lang ist eine Kante (cm)?`,s,`${s} · ${s} · ${s} = ${gr(V)}`,'cm')),[24,54,96].map(O=>nz(`Ein Würfel hat den Oberflächeninhalt ${O} cm². Wie lang ist eine Kante (cm)?`,Math.sqrt(O/6),`${O} : 6 = ${O/6}`,'cm')));
+Q.o_li=[[50,30,40],[60,40,30],[40,25,20],[100,50,40],[80,30,50],[20,10,15]].map(([a,b,c])=>nz(`Ein Aquarium ist ${a} cm lang, ${b} cm breit und ${c} cm hoch. Wie viele Liter haben darin Platz?`,a*b*c/1000,`${gr(a*b*c)} cm³ : 1000`,'l'));
+
 Object.keys(Q).forEach(k=>{EXTRA[k]=Q[k]});
 
 // ===== Beschriftung und Tipps =====
@@ -2170,6 +2230,25 @@ q_be:['Gleichungen mit x auf beiden Seiten','Löse nach x auf. Tippe nur die Zah
 q_kl:['Gleichungen mit Klammern','Löse nach x auf. Tippe nur die Zahl.','n8b','Durch die Zahl vor der Klammer teilen oder die Klammer ausmultiplizieren.'],
 q_tx:['Text → Gleichung','Stelle eine Gleichung auf und löse sie. Tippe nur die Zahl.','n8b','x = das Gesuchte. Satz für Satz übersetzen, Gleichung lösen, am Text kontrollieren.'],
 q_um:['Umformen und kontrollieren','Wähle die richtige Antwort.','n8b','Auf beiden Seiten das Gleiche tun. Probe: x einsetzen, beide Seiten müssen gleich sein.']};
+Object.assign(IN,{
+y_ach:['Symmetrieachsen','Tippe nur die Anzahl.','n1','Eine Achse ist eine Faltlinie. Regelmässige Vielecke haben so viele Achsen wie Ecken.'],
+y_dreh:['Drehsymmetrie','Tippe nur die Gradzahl.','n1','360° durch die Anzahl Stellungen teilen, in denen die Figur gleich aussieht.'],
+y_sp:['Achsenspiegelung','','n1','Abstand zur Achse zählen und auf der anderen Seite gleich weit gehen. Die andere Koordinate bleibt.'],
+y_pu:['Punktspiegelung','','n1','Von P zu Z: so viele Schritte links/rechts und hoch/runter. Von Z aus nochmals genau gleich.'],
+y_ei:['Eigenschaften der Spiegelungen','Richtig oder falsch?','n1','Längen und Winkel bleiben immer gleich. Punktspiegelung = Drehung um 180°.'],
+w_art:['Winkelarten','Wähle die richtige Art.','nw','spitz < 90° · recht = 90° · stumpf < 180° · gestreckt = 180° · überstumpf > 180°.'],
+w_neb:['Neben- und Scheitelwinkel','Tippe nur die Gradzahl. Die Zeichnung ist zum Rechnen, nicht zum Messen.','nw','Nebeneinander: zusammen 180°. Gegenüber: gleich gross.'],
+w_dr:['Winkel im Dreieck','Tippe nur die Gradzahl. Rechne, statt zu messen.','nw','Alle drei Winkel zusammen geben 180°.'],
+w_vi:['Viereck und gleichschenkliges Dreieck','Tippe nur die Gradzahl.','nw','Viereck: zusammen 360°. Gleichschenklig: die beiden Basiswinkel sind gleich gross.'],
+k_ek:['Ecken, Kanten, Flächen','Tippe nur die Anzahl.','n4','Prisma mit n-seitiger Grundfläche: 2n Ecken, 3n Kanten, n + 2 Flächen.'],
+k_eu:['Polyedersatz von Euler','Tippe nur die Anzahl.','n4','Ecken + Flächen − Kanten = 2.'],
+k_net:['Würfelnetze','Falte im Kopf.','n4','Wähle ein Quadrat als Boden und klappe die anderen hoch. In einer Reihe liegen Boden und Deckel zwei auseinander.'],
+k_bau:['Würfelkörper und Bauplan','Tippe nur die Anzahl.','n4','Anzahl Würfel: alle Zahlen zusammenzählen. Von vorne: pro Spalte nur die grösste Zahl.'],
+o_vo:['Volumen des Quaders','Tippe nur die Zahl.','n9','V = Länge · Breite · Höhe.'],
+o_ob:['Oberfläche des Quaders','Tippe nur die Zahl.','n9','Drei verschiedene Flächen, jede kommt zweimal vor: 2 · (a·b + a·c + b·c).'],
+o_wu:['Würfel','Tippe nur die Zahl.','n9','V = s · s · s, Oberfläche = 6 · s · s.'],
+o_rk:['Rückwärts rechnen (Körper)','Tippe nur die Zahl.','n9','Höhe = Volumen : Grundfläche. Beim Würfel: Welche Zahl dreimal mit sich selbst multipliziert ergibt V?'],
+o_li:['Wie viele Liter?','Tippe nur die Zahl.','n9','1000 cm³ = 1 dm³ = 1 Liter.']});
 Object.keys(IN).forEach(k=>{TAGINFO[k]=[IN[k][0],IN[k][1]];TIPS[k]=[IN[k][2],IN[k][3]]});
 const A=(tag,n)=>T(IN[tag][0],IN[tag][1],tag,n);
 const EX=(id,name,sub,time,learn,goals,l)=>MS.exams.push({id,name,sub,time,learn,goals,tasks:l.map(([t,n])=>A(t,n))});
@@ -2181,7 +2260,12 @@ EX('mathe-n6','Kap. 6 · Negative Zahlen & Koordinaten','Ordnen · + − · : ·
 EX('mathe-n7','Kap. 7 · Vierecke & Dreiecke','Umfang · Flächeninhalt · Eigenschaften',40,'n7',['Ich kann Umfang und Fläche von Rechteck und Quadrat berechnen.','Ich kann die Fläche von Dreieck, Parallelenviereck und Trapez berechnen.','Ich kenne die Eigenschaften der Vierecke.'],[['a_re',4],['a_dr',4],['a_vi',4],['a_rk',3],['a_ei',5]]);
 EX('mathe-n8a','Kap. 8a · Terme umformen','Zusammenfassen · multiplizieren · Klammern · einsetzen',35,'n8a',['Ich kann Terme vereinfachen.','Ich kann Klammern ausmultiplizieren.','Ich kann auch negative Zahlen einsetzen.'],[['r_ver',6],['r_mal',5],['r_kl',5],['r_ein',5]]);
 EX('mathe-n8b','Kap. 8b · Gleichungen','Umformen · x auf beiden Seiten · Klammern · Textaufgaben',45,'n8b',['Ich weiss, was eine Gleichung und eine Lösung ist.','Ich kann Gleichungen durch Umformen lösen.','Ich kann aus einem Text eine Gleichung aufstellen.'],[['q_um',4],['q_ei',5],['q_be',4],['q_kl',3],['q_tx',3]]);
-EX('mathe-n-gesamt','★ Fit für die 1. Sek (alles gemischt)','Je 1–2 Aufgaben aus allen acht neuen Themen',60,null,['Ich kann die Themen der 1. Sek gemischt lösen.'],[['t_pfz',1],['t_ggt',1],['t_kgv',1],['b_von',2],['b_kz',2],['g_len',2],['g_zeit',1],['g_proz',2],['f_fl',1],['f_vol',1],['f_kreis',1],['n_add',2],['n_mul',2],['n_koo',1],['a_re',2],['a_dr',1],['r_ver',2],['r_kl',1],['q_ei',2],['q_be',1],['q_tx',1]]);
+EX('mathe-n1','📐 Geometrie · Symmetrie & Spiegelung (Kap. 1)','Symmetrieachsen · drehen · Achsen- und Punktspiegelung',30,'n1',['Ich erkenne Symmetrieachsen und Drehsymmetrie.','Ich kann Punkte an einer Achse und an einem Punkt spiegeln.','Ich kenne die Eigenschaften der Spiegelungen.'],[['y_ach',5],['y_dreh',3],['y_sp',4],['y_pu',3],['y_ei',4]]);
+EX('mathe-nw','📐 Geometrie · Winkel','Winkelarten · Nebenwinkel · Scheitelwinkel · Winkelsummen',30,'nw',['Ich kenne die Winkelarten.','Ich kann Winkel an Geraden, im Dreieck und im Viereck berechnen.'],[['w_art',5],['w_neb',5],['w_dr',5],['w_vi',3]]);
+{const i=MS.exams.findIndex(e=>e.id==='mathe-n7'),x=MS.exams.splice(i,1)[0];x.name='📐 Geometrie · Vierecke & Dreiecke (Kap. 7)';MS.exams.push(x)}
+EX('mathe-n4','📐 Geometrie · Körper & Netze (Kap. 4)','Ecken, Kanten, Flächen · Euler · Würfelnetze · Baupläne',30,'n4',['Ich kann Ecken, Kanten und Flächen von Körpern bestimmen.','Ich erkenne Würfelnetze.','Ich kann einen Bauplan lesen.'],[['k_ek',5],['k_eu',2],['k_net',5],['k_bau',4]]);
+EX('mathe-n9','📐 Geometrie · Oberfläche & Volumen (Kap. 9)','Quader · Würfel · Liter · rückwärts rechnen',40,'n9',['Ich kann Volumen und Oberfläche von Quader und Würfel berechnen.','Ich kann mit Litern rechnen.','Ich kann fehlende Seiten berechnen.'],[['o_vo',4],['o_ob',3],['o_wu',4],['o_rk',3],['o_li',2]]);
+EX('mathe-n-gesamt','★ Fit für die 1. Sek (alles gemischt)','Je 1–2 Aufgaben aus allen zwölf neuen Themen',70,null,['Ich kann die Themen der 1. Sek gemischt lösen.'],[['t_pfz',1],['t_ggt',1],['t_kgv',1],['b_von',2],['b_kz',2],['g_len',2],['g_zeit',1],['g_proz',2],['f_fl',1],['f_vol',1],['f_kreis',1],['n_add',2],['n_mul',2],['n_koo',1],['a_re',2],['a_dr',1],['y_ach',1],['y_sp',1],['w_neb',1],['w_dr',1],['k_net',1],['o_vo',1],['o_ob',1],['r_ver',2],['r_kl',1],['q_ei',2],['q_be',1],['q_tx',1]]);
 
 // ===== Lernpfad =====
 const zg=svg(320,54,`<line x1="8" x2="312" y1="22" y2="22" stroke="#1e1d1a" stroke-width="1.5"/>`+Array.from({length:13},(_,i)=>`<line x1="${16+i*24}" x2="${16+i*24}" y1="16" y2="28" stroke="#1e1d1a"/><text x="${16+i*24}" y="44" text-anchor="middle" ${i===6?'font-weight="700"':''}>${mi(i-6)}</text>`).join(''),'Zahlengerade von −6 bis 6');
@@ -2270,9 +2354,46 @@ ${tbl(['5x + 3 = 2x + 15','Schritt'],[['3x + 3 = 15','− 2x'],['3x = 12','− 3
 <div class="merk"><b>Reihenfolge:</b> Klammer weg → x auf eine Seite → Zahlen auf die andere → durch die Zahl vor dem x → Probe.</div>
 <div class="trap"><b>Fallen:</b> Immer <b>beide</b> Seiten verändern. Die Umkehrung von − 3 ist + 3. Bei 4x = 20 wird geteilt, nicht 4 abgezogen.</div>`,
 quiz:[mc('x + 8 = 14. x =',['6','22'],'6'),mc('5x = 35. x =',['30','7','40'],'7'),mc('3x − 4 = 11. x =',['5','7','15'],'5','15 : 3'),mc('6x = 4x + 10. x =',['1','5','10'],'5','2x = 10'),mc('2 · (x + 1) = 12. x =',['5','6','11'],'5','x + 1 = 6')]}];
+LN.push(
+{id:'n1',t:'📐 Kap. 1 · Symmetrie & Spiegelung',html:`
+<h4>Achsensymmetrie</h4><p>Eine Figur ist <b>achsensymmetrisch</b>, wenn du sie so falten kannst, dass beide Hälften genau aufeinanderpassen. Die Faltlinie heisst <b>Symmetrieachse</b>.</p>
+${tbl(['Figur','Achsen'],[['Quadrat','4'],['Rechteck, Rhombus','2'],['gleichseitiges Dreieck','3'],['gleichschenkliges Dreieck, Drachen','1'],['Parallelenviereck','0'],['regelmässiges n-Eck','n']])}
+<h4>Drehsymmetrie</h4><p>Sieht die Figur nach einer Drehung wieder gleich aus, ist sie <b>drehsymmetrisch</b>. Kleinster Drehwinkel = 360° : Anzahl gleiche Stellungen. Quadrat: 360° : 4 = <b>90°</b>.</p>
+<h4>An einer Achse spiegeln</h4>${achse(2,3,1,5)}<p>P(2/3) ist 3 Häuschen links von der Achse. P’ ist 3 Häuschen rechts davon: <b>P’(8/3)</b>. Die Höhe bleibt gleich.</p>
+<h4>An einem Punkt spiegeln</h4>${zent(2,3,5,4)}<p>Von P zu Z: 3 nach rechts, 1 nach oben. Von Z aus nochmals gleich: <b>P’(8/5)</b>. Das ist dasselbe wie eine Drehung um 180°.</p>
+<div class="merk"><b>Bei jeder Spiegelung:</b> Längen und Winkel bleiben gleich. Bei der Achsenspiegelung wird die Figur seitenverkehrt, bei der Punktspiegelung nicht.</div>
+<div class="trap"><b>Falle:</b> Die Diagonalen eines Rechtecks sind <b>keine</b> Symmetrieachsen. Falte ein Blatt Papier und probier es aus.</div>`,
+quiz:[mc('Wie viele Symmetrieachsen hat ein Rechteck?',['2','4','1'],'2'),mc('P(1/4), Achse senkrecht bei x = 3. P’ =',['(5/4)','(3/4)','(4/4)'],'(5/4)'),mc('Eine Punktspiegelung ist eine Drehung um …',['90°','180°','360°'],'180°'),mc('Kleinster Drehwinkel beim gleichseitigen Dreieck?',['60°','90°','120°'],'120°')]},
+{id:'nw',t:'📐 Winkel',html:`
+<p>Ein Winkel wird in <b>Grad</b> gemessen. Eine ganze Umdrehung hat 360°.</p>
+${tbl(['Art','Grösse'],[['<b>spitz</b>','kleiner als 90°'],['<b>recht</b>','genau 90°'],['<b>stumpf</b>','zwischen 90° und 180°'],['<b>gestreckt</b>','genau 180° (gerade Linie)'],['<b>überstumpf</b>','zwischen 180° und 360°']])}
+<h4>Zwei Geraden schneiden sich</h4>
+<p><b>Nebenwinkel</b> liegen nebeneinander und geben zusammen 180°:</p>${kr(65,'n')}<p>β = 180° − 65° = <b>115°</b></p>
+<p><b>Scheitelwinkel</b> liegen einander gegenüber und sind gleich gross:</p>${kr(65,'s')}<p>β = <b>65°</b></p>
+<h4>Winkelsummen</h4>${dw(60,70)}<p><b>Dreieck: 180°.</b> γ = 180° − 60° − 70° = <b>50°</b><br><b>Viereck: 360°</b> (es besteht aus zwei Dreiecken).</p>
+<h4>Gleichschenkliges Dreieck</h4><p>Die zwei Basiswinkel sind gleich. Spitze 40° → (180° − 40°) : 2 = <b>70°</b>.</p>
+<div class="trap"><b>Falle:</b> Beim Geodreieck gibt es zwei Skalen. Überlege zuerst, ob der Winkel spitz oder stumpf ist, dann liest du die richtige ab.</div>`,
+quiz:[mc('135° ist …',['spitz','stumpf','überstumpf'],'stumpf'),mc('Nebenwinkel von 50°?',['50°','130°','40°'],'130°'),mc('Dreieck mit 90° und 35°. Dritter Winkel?',['55°','65°','145°'],'55°'),mc('Winkelsumme im Viereck?',['180°','360°','270°'],'360°')]},
+{id:'n4',t:'📐 Kap. 4 · Körper & Netze',html:`
+${tbl(['Körper','Ecken','Kanten','Flächen'],KO.map(k=>k.map((v,i)=>i?String(v):'<b>'+v+'</b>')))}
+<div class="merk"><b>Polyedersatz von Euler:</b> Ecken + Flächen − Kanten = <b>2</b>. Würfel: 8 + 6 − 12 = 2 ✓<br><b>Prisma:</b> Grundfläche und Deckfläche sind gleich und parallel, die Seitenflächen eines geraden Prismas sind Rechtecke.</div>
+<h4>Würfelnetz</h4><p>Ein Netz ist der aufgeklappte Körper. Beim Würfel braucht es 6 Quadrate, die sich beim Falten nicht überdecken. Es gibt genau 11 verschiedene Würfelnetze.</p>
+<p>So prüfst du: In einer geraden Reihe liegen Quadrat 1 und 3 einander gegenüber, ebenso 2 und 4. Fünf in einer Reihe geht nie, und vier im 2-mal-2-Block auch nicht.</p>
+<h4>Bauplan eines Würfelkörpers</h4>${bau([[2,1],[1,1]])}<p>Der Plan zeigt den Körper von oben. Die Zahl sagt, wie hoch der Turm ist: 2 + 1 + 1 + 1 = <b>5 Würfel</b>. Von vorne siehst du pro Spalte den höchsten Turm: 2 + 1 = <b>3 Quadrate</b>.</p>
+<div class="trap"><b>Falle:</b> Eine Pyramide mit quadratischer Grundfläche hat 5 Flächen, nicht 4. Der Boden zählt auch.</div>`,
+quiz:[mc('Wie viele Kanten hat ein Quader?',['8','12','6'],'12'),mc('8 Ecken, 6 Flächen. Kanten?',['12','14','16'],'12','8 + 6 − 2'),mc('Wie viele Quadrate hat ein Würfelnetz?',['4','6','8'],'6'),mc('Fünf Quadrate in einer Reihe: Kann das ein Würfelnetz sein?',['ja','nein'],'nein')]},
+{id:'n9',t:'📐 Kap. 9 · Oberfläche & Volumen',html:`
+<p><b>Volumen V</b> = wie viel hineinpasst (cm³). <b>Oberflächeninhalt O</b> = wie viel Papier du zum Einpacken brauchst (cm²).</p>${qd(5,3,4)}
+${tbl(['Körper','Volumen','Oberfläche'],[['<b>Quader</b>','a · b · c','2 · (a·b + a·c + b·c)'],['<b>Würfel</b>','s · s · s = s³','6 · s · s = 6s²']])}
+<h4>Beispiel (5 cm, 3 cm, 4 cm)</h4><p>V = 5 · 3 · 4 = <b>60 cm³</b><br>O = 2 · (15 + 20 + 12) = 2 · 47 = <b>94 cm²</b></p>
+<h4>Liter</h4><p>1000 cm³ = 1 Liter. Aquarium 50 · 30 · 40 = 60’000 cm³ = <b>60 l</b>.</p>
+<div class="merk"><b>Rückwärts:</b> V = 60, Länge 5, Breite 4 → Höhe = 60 : (5 · 4) = 3 cm.</div>
+<div class="trap"><b>Falle:</b> Bei der Oberfläche kommt jede Fläche <b>zweimal</b> vor (vorne/hinten, links/rechts, oben/unten).</div>`,
+quiz:[mc('Quader 4 · 3 · 2 cm: Volumen?',['24 cm³','9 cm³','52 cm³'],'24 cm³'),mc('Würfel mit Kante 3 cm: Oberfläche?',['27 cm²','54 cm²','36 cm²'],'54 cm²','6 · 9'),mc('Quader 4 · 3 · 2 cm: Oberfläche?',['26 cm²','52 cm²','24 cm²'],'52 cm²','2 · (12 + 8 + 6)'),mc('8000 cm³ sind …',['8 l','80 l','0.8 l'],'8 l')]});
+{const i=LN.findIndex(s=>s.id==='n7'),x=LN.splice(i,1)[0];x.t='📐 '+x.t;LN.splice(LN.findIndex(s=>s.id==='n4'),0,x)}
 LN.forEach(s=>MS.learn.push(s));
-MS.sub='Kap. 2a & 2b · neu: 8 Themen für die 1. Sek (Kap. 2c bis 8b)';
-MS.learnDesc='Kap. 2a und 2b: je 6 Schritte. Neu für die 1. Sek: Teiler & Primzahlen → Brüche → Masse & Prozent → Fläche & Volumen → negative Zahlen → Vierecke & Dreiecke → Terme umformen → Gleichungen. Jeder Schritt mit Merkkasten, Fallen und Mini-Test.';
+MS.sub='Kap. 2a & 2b · neu: 12 Themen für die 1. Sek, mit Geometrie';
+MS.learnDesc='Kap. 2a und 2b: je 6 Schritte. Neu für die 1. Sek: Teiler & Primzahlen → Brüche → Masse & Prozent → Fläche & Volumen → negative Zahlen → Terme umformen → Gleichungen. 📐 Geometrie: Symmetrie → Winkel → Vierecke & Dreiecke → Körper → Volumen. Jeder Schritt mit Merkkasten, Fallen und Mini-Test.';
 }
 
 // ---------- v11/v12 (v12: natürliche Stimme Piper fr-siwis): Französisch – Adjektive & Zahlen (Prüfung Frau Gumy, Unité 1 & 2, cahier jaune, dd7 S. 64) ----------
@@ -3460,6 +3581,20 @@ async function connect(){
 let learnSec=null,view='start',curS=0,cur=0,run=null,timerId=null,pendingNav=null,progFilter='all';
 // run = {subj,ex,tasks,time,round,used:Set,keys:Set,res:[],graded:false,deadline,total}
 function setHash(h){try{history.replaceState(null,'',h||location.pathname+location.search)}catch(e){}}
+// v29: Jeder Schritt kommt in den Browser-Verlauf, damit die Zurück-Taste (Handy/Browser) eine Seite zurückgeht
+let fromHist=false,theoryFrom=null;
+function pushHash(h){if((location.hash||'')===h){setHash(h);return}try{history.pushState(null,'',h||location.pathname+location.search)}catch(e){}}
+// v29: Zurück-Knopf: immer eine Ebene nach oben
+function backTarget(){const S=SUBJECTS[curS];
+ if(view==='start')return null;
+ if(view==='fach'||view==='prog'||view==='admin')return{l:'← Alle Fächer',c:view==='fach'?S.name:view==='prog'?'Fortschritt':'Admin',go:()=>nav('start')};
+ if(view==='run')return{l:'← Prüfung verlassen',c:S.name,go:()=>nav('fach',curS)};
+ if(view==='intro')return{l:'← Zurück zu '+S.name,c:S.exams[cur].name,go:()=>nav('fach',curS)};
+ if(view==='learn'&&theoryFrom!=null&&S.exams[theoryFrom])return{l:'← Zurück zur Prüfung',c:S.exams[theoryFrom].name,go:()=>nav('intro',curS,theoryFrom)};
+ if(view==='learn')return{l:'← Zurück zu '+S.name,c:S.learnName||'Lernmodus',go:()=>nav('fach',curS)};
+ if(view==='drill')return{l:'← Zurück zu den Übungen',c:tagName(drillTag),go:()=>nav('ueb',curS)};
+ return{l:'← Zurück zu '+S.name,c:'Übungen',go:()=>nav('fach',curS)}}
+function syncBack(){const b=backTarget();$('top').style.position=view==='run'?'static':'';$('bkbar').style.display=b?'flex':'none';if(!b)return;$('bkb').textContent=b.l;$('crumb').textContent=b.c.replace(/<[^>]*>/g,'');$('bkb').onclick=b.go}
 function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 function modal(msg,yes,no,onYes){const d=$('dlg');d.innerHTML=`<div class="box"><p>${msg}</p><button class="btn" id="dy">${yes}</button><button class="btn sec" id="dn">${no}</button></div>`;d.classList.add('on');
  $('dy').onclick=()=>{d.classList.remove('on');onYes()};$('dn').onclick=()=>d.classList.remove('on');}
@@ -3468,8 +3603,9 @@ const hashFor=(v,s,i)=>v==='learn'?'#'+SUBJECTS[s].id+'/theorie':v==='fach'?'#'+
 function nav(target,si,idx){ // target: 'start' | 'fach' | 'intro' | 'prog' | 'learn' | 'admin'
  if(!(acl&&acl.admin)&&target==='admin'&&!authWait){target='start';si=null}
  else if(si!=null&&SUBJECTS[si]&&!isVisible(SUBJECTS[si].id)&&target!=='prog'&&target!=='admin'){target='start';si=null}
- const go=()=>{stopTimer();run=null;view=target;if(si!=null)curS=si;if(target==='intro')cur=idx;learnSec=target==='learn'?(idx||null):null;
-  setHash(hashFor(target,curS,cur));$('dlg').classList.remove('on');draw();window.scrollTo(0,0)};
+ const hist=fromHist,tf=target==='learn'&&idx&&si===curS&&(view==='intro'||view==='run')?(run?run.idx:cur):null;
+ const go=()=>{stopTimer();run=null;view=target;theoryFrom=tf;if(si!=null)curS=si;if(target==='intro')cur=idx;learnSec=target==='learn'?(idx||null):null;
+  (hist?setHash:pushHash)(target==='ueb'?'#'+SUBJECTS[curS].id+'/uebungen':target==='drill'?'#'+SUBJECTS[curS].id+'/uebung/'+drillTag:hashFor(target,curS,cur));$('dlg').classList.remove('on');draw();window.scrollTo(0,0)};
  if(isRunning())modal('Die Prüfung läuft noch. Wenn du jetzt gehst, gehen deine Antworten verloren. Wirklich verlassen?','Verlassen','Weiter prüfen',go);
  else go();}
 function parseHash(h){if(h==='#fortschritt')return['prog'];if(h==='#admin')return['admin'];
@@ -3479,7 +3615,7 @@ function parseHash(h){if(h==='#fortschritt')return['prog'];if(h==='#admin')retur
  if(m[2]&&SUBJECTS[si].exams[m[2]-1])return['intro',si,m[2]-1];
  return['fach',si];}
 function redraw(){if(view==='start'||view==='fach'||view==='prog')draw()}
-function syncBanner(){const rn=view==='run';$('acct').style.display=rn?'none':'block';$('tabs').style.display=rn?'none':'flex';$('chip').style.display=rn?'none':'flex';
+function syncBanner(){syncBack();const rn=view==='run';$('acct').style.display=rn?'none':'block';$('tabs').style.display=rn?'none':'flex';$('chip').style.display=rn?'none':'flex';
  $('tabF').classList.toggle('on',['start','fach','intro','learn','ueb','drill'].includes(view));$('tabP').classList.toggle('on',view==='prog');$('tabA').classList.toggle('on',view==='admin');$('tabA').setAttribute('aria-selected',view==='admin');$('tabA').style.display=(acl&&acl.admin)?'':'none';
  $('tabF').setAttribute('aria-selected',$('tabF').classList.contains('on'));$('tabP').setAttribute('aria-selected',$('tabP').classList.contains('on'));const n=$('note');n.style.display=(view!=='run'&&n.textContent)?'block':'none'}
 function draw(){if(view!=='prog')mtnDispose();$('homeLink').style.display=view==='start'?'none':'inline';syncBanner();
@@ -4005,7 +4141,7 @@ $('homeLink').onclick=e=>{e.preventDefault();nav('start')};
 $('tabF').onclick=()=>nav('start');$('tabP').onclick=()=>nav('prog');$('tabA').onclick=()=>nav('admin');
 window.addEventListener('hashchange',()=>{const t=parseHash(location.hash);
  if(isRunning())setHash(hashFor('run',curS,cur));
- nav(t[0],t[1],t[2])});
+ fromHist=true;try{nav(t[0],t[1],t[2])}finally{fromHist=false}});
 (function(){const t=parseHash(location.hash);view=t[0];if(t[1]!=null)curS=t[1];if(t[0]==='intro')cur=t[2];draw();connect()})();
 
 
