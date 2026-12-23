@@ -9,7 +9,7 @@
 <meta property="og:description" content="Üben und Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<!-- lernplattform_v27 -->
+<!-- lernplattform_v28 -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -244,7 +244,7 @@ header .warnnote{opacity:1;font-size:12.5px}
 </head>
 <body>
 <header id="top">
-<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v27</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
+<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v28</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
 <div class="chip" id="chip"><span id="av" class="av" style="display:none"></span><span id="cname" class="cname"></span><button id="gl" class="btn sec" style="display:none">Mit Google anmelden</button></div></div>
 <div class="tabs" id="tabs" role="tablist"><button type="button" class="tab" id="tabF" role="tab">📚 Fächer</button><button type="button" class="tab" id="tabP" role="tab">📈 Fortschritt</button><button type="button" class="tab" id="tabA" role="tab" style="display:none">🛠️ Admin</button></div><button id="xvb" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button>
 <p id="acct" class="acct">Verbinde …</p><p id="note" class="acct warnnote" style="display:none"></p>
@@ -863,7 +863,7 @@ function tipsHtml(wrong){const by={};wrong.forEach(r=>(by[r.tag]=by[r.tag]||[]).
   h+=`<div class="tipt"><b>${name}</b> <span class="e">(${rs.length} Fehler)</span>${tp?`<p>${tp[1]}</p>`:''}<ul>`;
   rs.slice(0,6).forEach(r=>{const it=r.it;if(r.open){h+=`<li>${String(it.q).replace(/<[^>]*>/g,'').slice(0,90)} – vergleiche deine Antwort mit der Musterlösung.</li>`;return}
    if(it.t==='gap'){h+=`<li>${gapSol(it)} – ${r.c||0}/${it.n} richtig · deine Antwort: <i>${esc(r.your||'keine')}</i></li>`;return}
-   const q=String(it.q||'').replace(/<mark>(.*?)<\/mark>/g,'[$1]').replace(/<[^>]*>/g,'');
+   const q=String(it.q||'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<mark>(.*?)<\/mark>/g,'[$1]').replace(/<[^>]*>/g,'');
    const corr=it.t==='set'?'':` → richtig: <b>${esc(String(it.a[0]!==undefined&&it.t!=='mc'?it.a[0]:it.a).replace(/"([^"]*)"/g,'„$1“'))}</b>`;
    h+=`<li>${esc(q)}${it.t==='set'?' – '+esc(r.c||0)+'/'+esc(it.n)+' richtig':` – deine Antwort: <i>${esc(r.your||'keine')}</i>${corr}`}${it.e?` <span class="e">(${esc(it.e)})</span>`:''}</li>`});
   h+=`</ul>${tp?`<button class="btn sec lt" data-l="${tp[0]}">📖 Theorie: ${LTITLE(tp[0])}</button>`:''}</div>`});
@@ -2003,6 +2003,276 @@ LV.forEach(s=>MS.learn.push(s));
 
 MS.sub='Kap. 2a Potenzen, Regeln & Gesetze · Kap. 2b Variablen';
 MS.learnDesc='Kap. 2a: 6 Schritte (Fachbegriffe → Potenzen → KlaPuStri → Satzaufgaben → Gesetze → Klammern). Kap. 2b Variablen: 6 Schritte (Variable & Term → Satzaufgabe → Säcke & Tabellen → Einsetzen → Variable finden → Prüfungs-Check). Jeder Schritt mit Merkkasten, Fallen und Mini-Test.';
+}
+
+// ---------- v28: Mathe – neue Themen 1. Sek (Kap. 2c, 3a, 3b, 3c, 6, 7, 8a, 8b), alle Lösungen werden berechnet ----------
+{
+const MS=SUBJECTS.find(s=>s.id==='mathe');
+const T=(h,i,tag,n)=>({h,i,tag,items:Q[tag].slice(0,n)});
+const JN=['ja','nein'];
+const mi=n=>String(n).replace('-','−');                                    // schönes Minus
+const r6=n=>Math.round(n*1e6)/1e6;
+const gr=n=>{const [a,b]=String(r6(n)).split('.');return a.replace(/\B(?=(\d{3})+$)/g,'’').replace('-','−')+(b?'.'+b:'')};
+const nz=(q,v,e,u)=>{v=r6(v);const s=String(v),a=[s];if(s.includes('.'))a.push(s.replace('.',','));if(u)a.slice().forEach(x=>a.push(x+u));return tx(q,a,{m:1,ci:1,e})};
+const xz=(q,v,e)=>tx(q,[String(v),'x='+v],{m:1,ci:1,e});
+const te=(q,a,e)=>tx(q,[].concat(a),{x:1,e});
+const br=(a,b)=>`<sup>${a}</sup>⁄<sub>${b}</sub>`;
+const ggt=(a,b)=>b?ggt(b,a%b):a,kgv=(a,b)=>a*b/ggt(a,b);
+const pf=n=>{const r=[];for(let p=2;n>1;p++)while(n%p===0){r.push(p);n/=p}return r};
+const teiler=n=>Array.from({length:n},(_,i)=>i+1).filter(i=>n%i===0);
+const svg=(w,h,c,l)=>`<svg viewBox="0 0 ${w} ${h}" width="${w}" style="display:block;max-width:100%;height:auto;margin:6px 0" role="img" aria-label="${l}" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#1e1d1a">${c}</svg>`;
+const LI='stroke="#1f5f8b" stroke-width="2"',FL='fill="#e6eff6"';
+const Q={};
+
+// ===== Kap. 2c =====
+Q.t_teil=[[372,3],[415,5],[728,4],[531,9],[614,3],[930,10],[522,6],[734,4],[882,9],[1000,8],[457,2],[285,6],[1116,4],[703,3],[645,5],[826,9]].map(([n,t])=>{
+ const qs=[...String(n)].reduce((a,b)=>a+ +b,0),ok=n%t===0;
+ const w=t===3||t===9?`Quersumme ${qs} ist ${ok?'':'nicht '}durch ${t} teilbar`:t===4?`die letzten zwei Ziffern (${String(n).slice(-2)}) sind ${ok?'':'nicht '}durch 4 teilbar`:t===6?`durch 6 = durch 2 und durch 3: ${n%2?'ungerade':'gerade'}, Quersumme ${qs}`:t===8?'8 · 125 = 1000':`letzte Ziffer: ${n%10}`;
+ return mc(`Ist ${gr(n)} durch ${t} teilbar?`,JN,ok?'ja':'nein',w)});
+Q.t_prim=[1,2,9,13,17,21,27,29,33,37,39,41,49,51,53,57,59,63,67,71,77,87,91,97].map(n=>{const p=teiler(n).length===2;
+ return mc(`Ist ${n} eine Primzahl?`,JN,p?'ja':'nein',n===1?'1 hat nur einen Teiler, eine Primzahl hat genau zwei':p?`nur durch 1 und ${n} teilbar`:`${n} = ${pf(n)[0]} · ${n/pf(n)[0]}`)});
+Q.t_anz=[12,16,18,20,24,28,15,30,36,25,40,42].map(n=>nz(`Wie viele Teiler hat ${n}?`,teiler(n).length,teiler(n).join(', ')));
+Q.t_pfz=[12,18,20,28,30,36,42,45,50,60,72,84,90,100,75,54].map(n=>{const f=pf(n),c={};f.forEach(p=>c[p]=(c[p]||0)+1);
+ const k=Object.keys(c).map(p=>p+(c[p]>1?'⁰¹²³⁴⁵⁶⁷⁸⁹'[c[p]]:'')).join('·');return te(`${n} =`,[f.join(' · '),k],`kurz: ${k.replace(/·/g,' · ')}`)});
+Q.t_ggt=[[12,18],[20,30],[24,36],[15,25],[14,21],[16,40],[27,45],[18,30],[28,42],[8,15],[32,48],[45,60]].map(([a,b])=>nz(`ggT(${a}, ${b}) =`,ggt(a,b),`${a} = ${ggt(a,b)} · ${a/ggt(a,b)}, ${b} = ${ggt(a,b)} · ${b/ggt(a,b)}`));
+Q.t_kgv=[[4,6],[6,8],[3,5],[10,15],[9,12],[8,12],[6,9],[5,8],[12,15],[14,21],[4,10],[12,18]].map(([a,b])=>nz(`kgV(${a}, ${b}) =`,kgv(a,b),`${kgv(a,b)} = ${kgv(a,b)/a} · ${a} = ${kgv(a,b)/b} · ${b}`));
+Q.t_text=[
+ ...[[6,8],[10,15],[9,12],[12,20]].map(([a,b])=>nz(`Bus A fährt alle ${a} Minuten, Bus B alle ${b} Minuten. Jetzt fahren beide gleichzeitig ab. Nach wie vielen Minuten fahren sie das nächste Mal gleichzeitig ab?`,kgv(a,b),`kgV(${a}, ${b})`)),
+ ...[[24,36],[30,45],[18,42],[40,56]].map(([a,b])=>nz(`${a} Äpfel und ${b} Nüsse werden ohne Rest auf möglichst viele gleiche Säckchen verteilt. Wie viele Säckchen gibt es?`,ggt(a,b),`ggT(${a}, ${b})`))];
+
+// ===== Kap. 3a =====
+const bar=(z,n)=>svg(260,40,Array.from({length:n},(_,i)=>`<rect x="${2+i*256/n}" y="3" width="${256/n}" height="34" fill="${i<z?'#1f5f8b':'#fff'}" stroke="#1e1d1a"/>`).join(''),`Streifen mit ${n} gleichen Teilen`);
+const brA=(z,n)=>{const g=ggt(z,n),s=new Set();for(let k=1;k*n/g<=n;k++)s.add(`${z/g*k}/${n/g*k}`);return [`${z}/${n}`,...s]};
+Q.b_bild=[[3,4],[2,5],[5,8],[1,6],[7,10],[2,3],[4,6],[6,8],[3,9],[5,12],[4,10],[3,7]].map(([z,n])=>tx('Welcher Bruchteil ist blau?'+bar(z,n),[...new Set(brA(z,n))],{m:1,e:`${z} von ${n} Teilen`+(ggt(z,n)>1?`, gekürzt ${z/ggt(z,n)}/${n/ggt(z,n)}`:'')}));
+Q.b_von=[[3,4,20],[2,5,35],[5,6,42],[3,8,64],[2,3,27],[7,10,90],[4,9,63],[5,8,40],[3,5,100],[5,12,60],[2,7,49],[3,4,120]].map(([z,n,g])=>nz(`${br(z,n)} von ${g} =`,g/n*z,`${g} : ${n} = ${g/n}, dann ${g/n} · ${z}`));
+Q.b_kz=[[6,8],[10,15],[12,18],[9,12],[14,21],[20,25],[16,24],[18,27],[15,40],[24,36],[25,100],[28,42]].map(([z,n])=>{const g=ggt(z,n);return tx(`Kürze so weit wie möglich: ${br(z,n)} =`,`${z/g}/${n/g}`,{m:1,e:`oben und unten durch ${g}`})});
+Q.b_erw=[[3,4,12],[2,3,15],[5,6,24],[1,2,18],[4,5,30],[3,7,21],[5,8,40],[2,9,36],[7,10,100],[3,5,100],[3,4,100],[5,12,60]].map(([z,n,m])=>nz(`${br(z,n)} = ${br('?',m)} &nbsp;Welche Zahl steht oben?`,z*m/n,`mal ${m/n} erweitert`));
+Q.b_vgl=[[3,4,2,3],[2,5,3,7],[4,6,2,3],[5,8,3,4],[1,3,1,4],[3,5,6,10],[7,10,2,3],[5,6,7,8],[4,9,1,2],[9,12,3,4],[3,8,2,5],[5,7,2,3]].map(([a,b,c,d])=>{const k=kgv(b,d),l=a*k/b,r=c*k/d;return mc(`${br(a,b)} ☐ ${br(c,d)}`,['<','>','='],l<r?'<':l>r?'>':'=',`gleicher Nenner ${k}: ${l}/${k} und ${r}/${k}`)});
+const DIA=[['Verkaufte Sandwiches',['Mo','Di','Mi','Do','Fr'],[30,45,20,35,50]],['Regentage',['Jan','Feb','Mär','Apr','Mai'],[12,8,10,14,6]],['Lieblingssport (Anzahl Kinder)',['Fussball','Schwimmen','Tanz','Velo'],[9,5,7,3]]];
+const dia=([t,l,v])=>{const m=Math.max(...v),st=m>20?10:m>10?2:1,top=Math.ceil(m/st)*st,w=300,x0=30,bw=(w-x0-10)/v.length,y=n=>150-n/top*120;let c=`<text x="${x0}" y="14" font-weight="600">${t}</text>`;
+ for(let k=0;k<=top;k+=st)c+=`<line x1="${x0}" x2="${w-6}" y1="${y(k)}" y2="${y(k)}" stroke="#e2ded4"/><text x="${x0-5}" y="${y(k)+4}" text-anchor="end">${k}</text>`;
+ v.forEach((n,i)=>{c+=`<rect x="${x0+i*bw+bw*.2}" y="${y(n)}" width="${bw*.6}" height="${150-y(n)}" fill="#1f5f8b"/><text x="${x0+(i+.5)*bw}" y="166" text-anchor="middle">${l[i]}</text>`});return svg(w,172,c,'Säulendiagramm: '+t)};
+Q.b_dia=DIA.flatMap(D=>{const [t,l,v]=D,s=v.reduce((a,b)=>a+b,0),d=dia(D),mx=Math.max(...v),mn=Math.min(...v);
+ return [nz(`Welcher Wert gehört zu «${l[1]}»?`+d,v[1],'Höhe der Säule links ablesen'),nz('Wie gross ist das Total aller Säulen?'+d,s,v.join(' + ')),nz('Wie gross ist der Unterschied zwischen der höchsten und der tiefsten Säule?'+d,mx-mn,`${mx} − ${mn}`),mc('Welche Säule ist die höchste?'+d,l,l[v.indexOf(mx)])]});
+
+// ===== Kap. 3b =====
+const ein=(L)=>L.map(([v,a,b,f])=>nz(`${gr(v)} ${a} = … ${b}`,v*f,f>=1?`1 ${a} = ${gr(f)} ${b}, also mal ${gr(f)}`:`${gr(1/f)} ${a} = 1 ${b}, also durch ${gr(1/f)}`,b));
+Q.g_len=ein([[3.5,'km','m',1000],[240,'cm','m',.01],[4.2,'m','cm',100],[75,'mm','cm',.1],[850,'m','km',.001],[6.3,'dm','cm',10],[0.4,'m','mm',1000],[12,'dm','m',.1],[0.05,'km','m',1000],[9.8,'cm','mm',10],[1500,'mm','m',.001],[7,'m','dm',10]]);
+Q.g_gew=ein([[2.5,'kg','g',1000],[750,'g','kg',.001],[3.2,'t','kg',1000],[4500,'kg','t',.001],[0.08,'kg','g',1000],[5,'dl','ml',100],[3.5,'l','dl',10],[250,'ml','dl',.01],[1.2,'l','ml',1000],[45,'dl','l',.1],[7,'dl','cl',10],[2,'hl','l',100]]);
+Q.g_zeit=[...ein([[3,'h','min',60],[1.5,'h','min',60],[240,'s','min',1/60],[4,'d','h',24],[0.25,'h','min',60],[2,'h','s',3600],[90,'min','h',1/60]]),
+ ...[[8,35,10,20],[13,48,15,5],[22,40,24,15],[6,55,8,10],[17,20,19,5],[9,12,11,3]].map(([a,b,c,d])=>{const z=m=>String(m).padStart(2,'0');return nz(`Der Zug fährt um ${a}.${z(b)} Uhr ab und kommt um ${c===24?0:c}.${z(d)} Uhr an. Wie viele Minuten dauert die Fahrt?`,(c-a)*60+d-b,`bis ${a+1===24?0:a+1}.00 Uhr sind es ${60-b} min, dann noch ${(c-a-1)*60+d} min`,'min')})];
+Q.g_rund=[[3472,100,'Hunderter'],[8651,1000,'Tausender'],[745,10,'Zehner'],[3.476,.1,'Zehntel'],[12.954,.01,'Hundertstel'],[6.95,.1,'Zehntel'],[49500,1000,'Tausender'],[0.0482,.01,'Hundertstel'],[1995,10,'Zehner'],[27.5,1,'Einer'],[2.349,.1,'Zehntel'],[649,100,'Hunderter']].map(([n,s,w])=>{const v=s<1?Math.round(n/s+1e-9)*s:Math.round(n/s)*s,p=s===.1?1:s===.01?2:0,f=v.toFixed(p);
+ return tx(`Runde ${gr(n)} auf ${w}.`,[...new Set([f,String(r6(v)),f.replace('.',','),String(r6(v)).replace('.',',')])],{m:1,e:'0 bis 4 abrunden, 5 bis 9 aufrunden'})});
+Q.g_proz=[[10,250],[25,80],[50,36],[20,45],[5,60],[75,120],[1,700],[30,90],[15,200],[12,50],[40,65],[60,35]].map(([p,g])=>nz(`${p} % von ${g} =`,p*g/100,`1 % = ${gr(g/100)}, dann mal ${p}`));
+Q.g_pb=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,10],[7,10],[1,20],[9,20],[4,5],[3,25],[17,50]].map(([z,n])=>nz(`${br(z,n)} = … %`,z*100/n,`erweitern auf ${z*100/n}/100`,'%'));
+Q.g_text=[[80,25],[120,20],[60,30],[150,10],[45,20],[200,35]].map(([k,p])=>nz(`Eine Jacke kostet ${k} Franken. Es gibt ${p} % Rabatt. Wie viele Franken bezahlst du?`,k*(100-p)/100,`Rabatt ${gr(k*p/100)} Fr., also ${k} − ${gr(k*p/100)}`,'Fr.'))
+ .concat([[25,5],[20,12],[50,30],[40,10],[24,18],[25,9]].map(([n,z])=>nz(`In einer Klasse mit ${n} Kindern kommen ${z} mit dem Velo. Wie viele Prozent sind das?`,z*100/n,`${z}/${n} = ${gr(z*100/n)}/100`,'%')));
+
+// ===== Kap. 3c =====
+Q.f_fl=ein([[3,'m²','dm²',100],[4.5,'dm²','cm²',100],[250,'mm²','cm²',.01],[2,'m²','cm²',10000],[1.2,'cm²','mm²',100],[700,'dm²','m²',.01],[3,'a','m²',100],[2,'ha','m²',10000],[5,'km²','ha',100],[45000,'m²','ha',.0001],[0.6,'m²','dm²',100],[35,'cm²','dm²',.01]]);
+Q.f_vol=ein([[2,'dm³','cm³',1000],[4500,'cm³','dm³',.001],[3,'dm³','l',1],[1.5,'m³','dm³',1000],[250,'cm³','ml',1],[0.5,'m³','l',1000],[6000,'mm³','cm³',.001],[7.2,'l','cm³',1000],[800,'l','m³',.001],[0.04,'dm³','cm³',1000],[5,'cm³','mm³',1000],[2,'dl','cm³',100]]);
+Q.f_kreis=[[10,1],[5,0],[4,1],[20,1],[3,0],[50,1],[2,0],[8,1],[10,0],[6,1],[4,0],[30,1]].map(([n,d])=>nz(`Kreis mit ${d?'Durchmesser d':'Radius r'} = ${n} cm. Umfang in cm? (π ≈ 3.14)`,(d?n:2*n)*3.14,`U = π · d = 3.14 · ${d?n:2*n}`,'cm'));
+Q.f_ein=[mc('Welche Einheit passt für die Fläche eines Fussballfelds?',['m²','cm²','m³','km'],'m²'),mc('Welche Einheit passt für den Inhalt einer Badewanne?',['Liter','m²','cm','ha'],'Liter'),mc('Mit welcher Zahl rechnest du von einer Flächeneinheit zur nächstkleineren?',['10','100','1000'],'100','10 · 10'),mc('Mit welcher Zahl rechnest du von einer Volumeneinheit zur nächstkleineren? (m³ → dm³)',['10','100','1000'],'1000','10 · 10 · 10'),mc('1 Liter ist gleich viel wie …',['1 dm³','1 cm³','1 m³'],'1 dm³'),mc('1 Milliliter ist gleich viel wie …',['1 cm³','1 mm³','1 dm³'],'1 cm³'),mc('Eine Hektare ist ein Quadrat mit der Seite …',['10 m','100 m','1000 m'],'100 m','100 m · 100 m = 10’000 m²'),mc('Eine Are ist ein Quadrat mit der Seite …',['1 m','10 m','100 m'],'10 m'),mc('Was bedeutet π?',['Umfang geteilt durch Durchmesser','Umfang geteilt durch Radius','Durchmesser mal 2'],'Umfang geteilt durch Durchmesser'),mc('Der Durchmesser ist …',['doppelt so lang wie der Radius','halb so lang wie der Radius','gleich lang wie der Radius'],'doppelt so lang wie der Radius')];
+
+// ===== Kap. 6 =====
+const vk=n=>n<0?`(${mi(n)})`:String(n);
+Q.n_ord=[[-3,-7],[-5,2],[0,-4],[-12,-9],[-1,-10],[3,-3],[-8,-6],[-15,-20],[-2,0],[-7,-7],[-100,1],[-4.5,-4]].map(([a,b])=>mc(`${mi(a)} ☐ ${mi(b)}`,['<','>','='],a<b?'<':a>b?'>':'=','weiter rechts auf der Zahlengeraden = grösser'));
+Q.n_add=[[5,'+',-8],[-3,'+',-4],[-7,'+',10],[4,'−',9],[-2,'−',5],[6,'−',-3],[-5,'−',-9],[-12,'+',7],[-8,'−',-8],[0,'−',-6],[-15,'+',-6],[3,'−',12],[-9,'−',-4],[20,'+',-25]].map(([a,o,b])=>{const v=o==='+'?a+b:a-b;return nz(`${mi(a)} ${o} ${vk(b)} =`,v,b<0?`${mi(a)} ${o==='+'?'−':'+'} ${-b}`:'auf der Zahlengeraden '+(o==='+'?'nach rechts':'nach links'))});
+Q.n_mul=[[-3,'·',5],[-4,'·',-6],[7,'·',-8],[-24,':',6],[-35,':',-7],[48,':',-8],[-9,'·',-3],[-1,'·',12],[-60,':',-5],[0,'·',-7],[-11,'·',4],[-72,':',9]].map(([a,o,b])=>nz(`${mi(a)} ${o} ${vk(b)} =`,(o==='·'?a*b:a/b)||0,a===0?'mal 0 gibt 0':(a<0)===(b<0)?'gleiche Vorzeichen → plus':'verschiedene Vorzeichen → minus'));
+Q.n_pot=[[-2,3,1],[-3,2,1],[-3,2,0],[-1,5,1],[-1,8,1],[-2,4,1],[-2,4,0],[-5,2,1],[-10,3,1],[-4,2,0],[-2,5,1],[-3,3,1]].map(([b,n,k])=>nz(k?`(${mi(b)})${'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]} =`:`${mi(b)}${'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]} =`,k?b**n:-((-b)**n),k?(n%2?'ungerade Hochzahl → minus':'gerade Hochzahl → plus'):'ohne Klammer: zuerst die Potenz, dann das Minus'));
+const koo=(x,y)=>{const s=20,c=110,p=n=>c+n*s,q=n=>c-n*s;let g='';for(let k=-5;k<=5;k++){g+=`<line x1="${p(k)}" x2="${p(k)}" y1="6" y2="214" stroke="#e2ded4"/><line y1="${q(k)}" y2="${q(k)}" x1="6" x2="214" stroke="#e2ded4"/>`;if(k&&k%1===0)g+=`<text x="${p(k)}" y="${c+13}" text-anchor="middle" font-size="9">${mi(k)}</text><text x="${c-5}" y="${q(k)+3}" text-anchor="end" font-size="9">${mi(k)}</text>`}
+ return svg(226,220,g+`<line x1="4" x2="216" y1="${c}" y2="${c}" stroke="#1e1d1a" stroke-width="1.5"/><line y1="4" y2="216" x1="${c}" x2="${c}" stroke="#1e1d1a" stroke-width="1.5"/><text x="217" y="${c-4}">x</text><text x="${c+6}" y="12">y</text><circle cx="${p(x)}" cy="${q(y)}" r="5" fill="#b23b2e"/><text x="${p(x)+7}" y="${q(y)-6}" font-weight="700" fill="#b23b2e">P</text>`,'Koordinatensystem mit Punkt P')};
+Q.n_koo=[[3,2],[-4,1],[2,-3],[-2,-4],[0,3],[-5,0],[4,-1],[-3,4],[1,-5],[-1,-2],[5,3],[0,-4]].map(([x,y])=>tx('Lies die Koordinaten von P ab. Schreibe so: (x/y)'+koo(x,y),['/','|',';',','].flatMap(t=>[`(${x}${t}${y})`,`${x}${t}${y}`]).flatMap(a=>[a,'P'+a]),{m:1,ci:1,e:'zuerst x (links/rechts), dann y (oben/unten)'}));
+Q.n_text=[[-4,9],[3,-8],[-6,-5],[-2,11],[7,-12],[-10,6]].map(([a,d])=>nz(`Am Morgen sind es ${mi(a)} °C. Bis am Abend wird es ${Math.abs(d)} Grad ${d>0?'wärmer':'kälter'}. Wie viele °C sind es dann?`,a+d,`${mi(a)} ${d>0?'+':'−'} ${Math.abs(d)}`,'°c'))
+ .concat([[-7,5],[-3,-12],[-15,8],[2,-9]].map(([a,b])=>nz(`An Ort A sind es ${mi(a)} °C, an Ort B ${mi(b)} °C. Wie viele Grad beträgt der Unterschied?`,Math.abs(a-b),'Abstand auf der Zahlengeraden','°c')));
+
+// ===== Kap. 7 =====
+const re=(a,b)=>svg(220,120,`<rect x="20" y="12" width="150" height="78" ${FL} ${LI}/><text x="95" y="108" text-anchor="middle">${a} cm</text><text x="177" y="55">${b} cm</text>`,`Rechteck ${a} cm mal ${b} cm`);
+Q.a_re=[[8,5],[12,7],[6.5,4],[15,3],[9,9],[10,2.5],[11,6]].flatMap(([a,b])=>[nz('Umfang U in cm?'+re(a,b),2*(a+b),`2 · (${a} + ${b})`,'cm'),nz('Flächeninhalt A in cm²?'+re(a,b),a*b,`${a} · ${b}`,'cm²')]);
+const dr=(g,h)=>svg(230,135,`<path d="M15 105H195L80 15Z" ${FL} ${LI}/><line x1="80" x2="80" y1="15" y2="105" stroke="#b23b2e" stroke-dasharray="4 3" stroke-width="1.5"/><text x="105" y="122" text-anchor="middle">g = ${g} cm</text><text x="86" y="75" fill="#b23b2e">h = ${h} cm</text>`,`Dreieck mit Grundseite ${g} cm und Höhe ${h} cm`);
+Q.a_dr=[[8,5],[10,6],[7,4],[12,9],[5,3],[14,8],[9,6],[20,11],[6,6],[15,4],[11,10],[3,7]].map(([g,h])=>nz('Flächeninhalt des Dreiecks in cm²?'+dr(g,h),g*h/2,`${g} · ${h} : 2`,'cm²'));
+const pa=(g,h)=>svg(240,130,`<path d="M20 100H170L215 20H65Z" ${FL} ${LI}/><line x1="65" x2="65" y1="20" y2="100" stroke="#b23b2e" stroke-dasharray="4 3" stroke-width="1.5"/><text x="95" y="118" text-anchor="middle">g = ${g} cm</text><text x="71" y="65" fill="#b23b2e">h = ${h} cm</text>`,`Parallelenviereck mit Grundseite ${g} cm und Höhe ${h} cm`);
+const tr=(a,c,h)=>svg(240,140,`<path d="M20 105H210L160 28H65Z" ${FL} ${LI}/><line x1="65" x2="65" y1="28" y2="105" stroke="#b23b2e" stroke-dasharray="4 3" stroke-width="1.5"/><text x="115" y="123" text-anchor="middle">a = ${a} cm</text><text x="112" y="20" text-anchor="middle">c = ${c} cm</text><text x="71" y="72" fill="#b23b2e">h = ${h} cm</text>`,`Trapez mit a = ${a} cm, c = ${c} cm und h = ${h} cm`);
+Q.a_vi=[[9,4],[12,5],[7,6],[15,8],[11,3],[6.5,4]].map(([g,h])=>nz('Flächeninhalt des Parallelenvierecks in cm²?'+pa(g,h),g*h,`g · h = ${g} · ${h}`,'cm²')).concat([[10,6,4],[12,8,5],[9,5,6],[14,6,7],[8,5,2],[20,10,6]].map(([a,c,h])=>nz('Flächeninhalt des Trapezes in cm²?'+tr(a,c,h),(a+c)/2*h,`(${a} + ${c}) : 2 · ${h}`,'cm²')));
+Q.a_rk=[[40,8],[54,6],[84,12],[45,9],[63,7],[100,25]].map(([A,b])=>nz(`Ein Rechteck hat A = ${A} cm² und eine Seite ist ${b} cm lang. Wie lang ist die andere Seite (cm)?`,A/b,`${A} : ${b}`,'cm')).concat([[30,9],[24,5],[50,18],[36,11]].map(([U,a])=>nz(`Ein Rechteck hat U = ${U} cm und eine Seite ist ${a} cm lang. Wie lang ist die andere Seite (cm)?`,U/2-a,`${U} : 2 = ${U/2}, dann − ${a}`,'cm')),[36,60,28].map(U=>nz(`Ein Quadrat hat den Umfang ${U} cm. Wie gross ist sein Flächeninhalt (cm²)?`,(U/4)**2,`Seite ${U/4} cm, dann ${U/4} · ${U/4}`,'cm²')));
+const VI=['Quadrat','Rechteck','Rhombus','Parallelenviereck','Trapez','Drachen'];
+Q.a_ei=[['4 gleich lange Seiten und 4 rechte Winkel','Quadrat',['Rechteck','Rhombus','Drachen']],['4 gleich lange Seiten, aber keine rechten Winkel','Rhombus',['Quadrat','Rechteck','Trapez']],['4 rechte Winkel, aber nicht alle Seiten gleich lang','Rechteck',['Quadrat','Rhombus','Drachen']],['nur ein Paar paralleler Seiten','Trapez',['Rhombus','Parallelenviereck','Rechteck']],['2 Paare paralleler Seiten, benachbarte Seiten verschieden lang, keine rechten Winkel','Parallelenviereck',['Trapez','Rhombus','Rechteck']],['zwei Paare gleich langer Nachbarseiten, keine parallelen Seiten','Drachen',['Trapez','Parallelenviereck','Rechteck']]].map(([q,a,o])=>mc('Welches Viereck ist das? '+q+'.',[a,...o],a))
+ .concat(many(['richtig','falsch'],[['Jedes Quadrat ist auch ein Rechteck.','richtig','4 rechte Winkel genügen'],['Jedes Rechteck ist auch ein Quadrat.','falsch','die Seiten müssen nicht gleich lang sein'],['Jedes Quadrat ist auch ein Rhombus.','richtig','4 gleich lange Seiten genügen'],['Ein Dreieck hat genau eine Höhe.','falsch','zu jeder Seite gehört eine: 3 Höhen'],['Die Winkel im Dreieck geben zusammen 180°.','richtig'],['Verdoppelt man beide Seiten eines Rechtecks, verdoppelt sich die Fläche.','falsch','sie wird 4-mal so gross']]));
+
+// ===== Kap. 8a =====
+const VAR=['a','b'];
+const zeig=(c,s)=>{let o='';c.forEach(([k,v])=>{if(!k)return;const n=Math.abs(k),t=(v&&n===1?'':n)+v;o+=o?(k<0?' − ':' + ')+t:(k<0?'−':'')+t});return o||'0'};
+const perm=a=>a.length<2?[a]:a.flatMap((x,i)=>perm(a.filter((_,j)=>j!==i)).map(p=>[x,...p]));
+const alle=c=>{c=c.filter(t=>t[0]);return c.length?[zeig(c),...perm(c).map(p=>zeig(p))].filter((x,i,A)=>A.indexOf(x)===i):['0']};
+Q.r_ver=[[[5,'a'],[3,'a'],[-2,'a']],[[4,'a'],[2,'b'],[3,'a']],[[7,'b'],[-5,''],[-3,'b']],[[6,'a'],[4,''],[-2,'a'],[3,'']],[[3,'a'],[5,'b'],[-1,'a'],[-2,'b']],[[8,'b'],[-1,'b'],[6,'']],[[2,'a'],[-7,'a'],[9,'a']],[[9,'a'],[-4,'b'],[-8,'a'],[6,'b']],[[1,'a'],[1,'a'],[1,'b']],[[10,''],[3,'b'],[-4,''],[2,'b']],[[5,'b'],[2,'a'],[-5,'b'],[1,'a']],[[4,'a'],[-6,''],[-3,'a'],[10,'']]].map(c=>{const s=['a','b',''].map(v=>[c.filter(t=>t[1]===v).reduce((x,t)=>x+t[0],0),v]);return te(`${zeig(c)} =`,alle(s),'nur gleiche Sorten zusammenzählen')});
+Q.r_mal=[['3a · 4',['12a']],['5 · 2b',['10b']],['a · a',['a²','a·a']],['2a · 3a',['6a²']],['6b · 7',['42b']],['12a : 3',['4a']],['4a · 2b',['8ab','8a·b','8ba','8b·a']],['20b : 5',['4b']],['b · 3 · 2',['6b']],['5a · a',['5a²']],['18a : 9',['2a']],['a · b · 4',['4ab','4a·b','4ba','4b·a']]].map(([q,a])=>te(q+' =',a.concat(a.some(x=>/ab/.test(x))?a.map(x=>x.replace('8ab','8·ab')):[]),'Zahlen mal Zahlen, Buchstaben mal Buchstaben'));
+Q.r_kl=[[3,1,'a',4],[5,1,'b',-2],[2,3,'a',5],[4,2,'b',-3],[6,1,'a',1],[7,2,'a',-1],[10,1,'b',3],[3,4,'b',2],[8,1,'a',-5],[2,5,'b',-6],[9,1,'a',2],[5,3,'a',-4]].map(([k,m,v,n])=>te(`${k} · (${zeig([[m,v],[n,'']])}) =`,alle([[k*m,v],[k*n,'']]),`${k} mal jedes Glied`));
+Q.r_ein=[[3,-2,'a',4],[5,7,'b',-2],[2,-9,'a',3],[-4,10,'b',2],[6,1,'a',-1],[3,-12,'b',5],[10,-5,'a',0],[-2,3,'b',-4],[7,-20,'a',3],[4,6,'b',-3]].map(([m,n,v,w])=>nz(`${zeig([[m,v],[n,'']])} für ${v} = ${mi(w)}`,m*w+n,`${mi(m)} · ${vk(w)} ${n<0?'−':'+'} ${Math.abs(n)}`)).concat([[3,5],[2,7],[-4,2],[6,-1]].map(([a,b])=>nz(`2a + 3b für a = ${mi(a)} und b = ${mi(b)}`,2*a+3*b,`2 · ${vk(a)} + 3 · ${vk(b)}`)));
+
+// ===== Kap. 8b =====
+const X=(m,n)=>zeig([[m,'x'],[n,'']]);
+Q.q_ei=[[1,7,5],[1,-4,9],[3,0,8],[2,5,6],[4,-3,5],[5,10,7],[3,-8,12],[6,1,4],[2,-15,11],[7,6,3],[10,-20,9],[2,9,-3]].map(([m,n,x])=>xz(`${X(m,n)} = ${mi(m*x+n)}`,x,(n?`${n<0?'+ '+-n:'− '+n}`:'')+(n&&m>1?', dann ':'')+(m>1?`: ${m}`:'')+' auf beiden Seiten'));
+Q.q_be=[[5,3,2,15],[7,-4,3,12],[4,1,1,16],[6,-10,4,2],[9,2,5,30],[3,8,1,20],[8,-7,3,18],[5,0,3,14],[10,-6,7,9],[2,11,1,15],[6,5,2,-3],[4,-9,1,-3]].map(([a,b,c,d])=>{const x=(d-b)/(a-c);return xz(`${X(a,b)} = ${X(c,d)}`,x,`zuerst − ${c===1?'':c}x: ${X(a-c,b)} = ${mi(d)}`)});
+Q.q_kl=[[2,1,3,5],[3,1,-2,6],[4,1,1,7],[5,1,-4,9],[2,3,1,4],[3,2,-5,8],[6,1,2,3],[2,4,-3,5],[10,1,-7,12],[4,2,3,2]].map(([k,m,n,x])=>xz(`${k} · (${X(m,n)}) = ${mi(k*(m*x+n))}`,x,`zuerst durch ${k}: ${X(m,n)} = ${mi(m*x+n)}`));
+Q.q_tx=[[3,5,8],[4,-7,6],[2,12,9],[5,-10,11],[6,4,5],[7,-6,4]].map(([m,n,x])=>nz(`Ich denke mir eine Zahl. Ich multipliziere sie mit ${m} und ${n<0?'subtrahiere':'addiere'} ${Math.abs(n)}. Ich erhalte ${m*x+n}. Welche Zahl ist es?`,x,`${X(m,n)} = ${m*x+n}`)).concat(
+ [[3,29],[5,45],[7,37],[4,30]].map(([d,s])=>nz(`Lia ist ${d} Jahre älter als Tim. Zusammen sind sie ${s} Jahre alt. Wie alt ist Tim?`,(s-d)/2,`x + (x + ${d}) = ${s}`)),
+ [[4,36],[5,46],[2,40]].map(([d,u])=>nz(`Ein Rechteck ist ${d} cm länger als breit. Sein Umfang ist ${u} cm. Wie breit ist es (cm)?`,(u/2-d)/2,`2 · (x + x + ${d}) = ${u}`,'cm')));
+Q.q_um=[mc('x + 9 = 15. Welcher Schritt?',['− 9 auf beiden Seiten','+ 9 auf beiden Seiten',': 9 auf beiden Seiten'],'− 9 auf beiden Seiten'),mc('4x = 28. Welcher Schritt?',[': 4 auf beiden Seiten','− 4 auf beiden Seiten','· 4 auf beiden Seiten'],': 4 auf beiden Seiten'),mc('x : 5 = 6. Welcher Schritt?',['· 5 auf beiden Seiten',': 5 auf beiden Seiten','− 5 auf beiden Seiten'],'· 5 auf beiden Seiten'),mc('6x = 2x + 20. Welcher Schritt zuerst?',['− 2x auf beiden Seiten',': 2 nur rechts','+ 2x auf beiden Seiten'],'− 2x auf beiden Seiten'),mc('x − 12 = 3. Welcher Schritt?',['+ 12 auf beiden Seiten','− 12 auf beiden Seiten','· 12 auf beiden Seiten'],'+ 12 auf beiden Seiten'),
+ ...[[3,4,5,19],[2,-1,6,13],[5,2,4,22],[4,-6,3,8],[7,1,2,15],[3,-9,8,15]].map(([m,n,x,r])=>mc(`Ist x = ${x} eine Lösung von ${X(m,n)} = ${r}?`,JN,m*x+n===r?'ja':'nein',`einsetzen: ${m} · ${x} ${n<0?'−':'+'} ${Math.abs(n)} = ${m*x+n}`)),
+ mc('Was ist eine Gleichung?',['Zwei Terme mit einem = dazwischen','Ein Term mit zwei Variablen','Eine Rechnung ohne ='],'Zwei Terme mit einem = dazwischen')];
+
+Object.keys(Q).forEach(k=>{EXTRA[k]=Q[k]});
+
+// ===== Beschriftung und Tipps =====
+const NUR='Tippe nur das Ergebnis.',BT='Brüche so tippen: 3/4';
+const IN={
+t_teil:['Teilbarkeit','Entscheide mit den Teilbarkeitsregeln.','n2c','Endziffer für 2, 5, 10 · letzte zwei Ziffern für 4 · Quersumme für 3 und 9 · für 6 muss 2 und 3 gehen.'],
+t_prim:['Primzahlen','Hat die Zahl genau zwei Teiler?','n2c','Teste 2, 3, 5, 7. Geht keine davon auf (bei Zahlen bis 120), ist es eine Primzahl. 1 ist keine.'],
+t_anz:['Teiler zählen','Tippe nur die Anzahl.','n2c','Suche die Teiler in Paaren: 1 · 12, 2 · 6, 3 · 4. So vergisst du keinen.'],
+t_pfz:['Primfaktorzerlegung','Zerlege in Primfaktoren, der kleinste zuerst. Tippen: 2*2*3 oder 2^2*3','n2c','Teile immer wieder durch die kleinste Primzahl, die aufgeht, bis 1 übrig bleibt.'],
+t_ggt:['ggT','Bestimme den grössten gemeinsamen Teiler.','n2c','ggT = die gemeinsamen Primfaktoren miteinander multiplizieren. Er ist nie grösser als die kleinere Zahl.'],
+t_kgv:['kgV','Bestimme das kleinste gemeinsame Vielfache.','n2c','Geh die Reihe der grösseren Zahl durch, bis die kleinere aufgeht.'],
+t_text:['ggT oder kgV?',NUR,'n2c','«Wann wieder gleichzeitig?» → kgV. «Möglichst viele/grosse gleiche Teile» → ggT.'],
+b_bild:['Bruchteile erkennen',BT,'n3a','Unten: wie viele gleiche Teile insgesamt. Oben: wie viele davon gefärbt.'],
+b_von:['Bruchteil von einer Zahl',NUR,'n3a','Durch den Nenner teilen, dann mal den Zähler.'],
+b_kz:['Brüche kürzen',BT,'n3a','Zähler und Nenner durch ihren ggT teilen.'],
+b_erw:['Brüche erweitern','Tippe nur die fehlende Zahl.','n3a','Mit welcher Zahl wurde der Nenner multipliziert? Den Zähler gleich behandeln.'],
+b_vgl:['Brüche vergleichen','Welches Zeichen passt?','n3a','Auf den gleichen Nenner bringen, dann die Zähler vergleichen.'],
+b_dia:['Säulendiagramm lesen','','n3a','Geh von der Säule waagrecht nach links zur Skala. Achte auf die Schrittgrösse.'],
+g_len:['Längen umrechnen','Tippe nur die Zahl.','n3b','Kleinere Einheit → Zahl wird grösser (mal). Grössere Einheit → Zahl wird kleiner (durch).'],
+g_gew:['Gewichte und Hohlmasse','Tippe nur die Zahl.','n3b','kg → g und l → ml: mal 1000. l → dl: mal 10. t → kg: mal 1000.'],
+g_zeit:['Zeit','Tippe nur die Zahl.','n3b','Bei der Zeit rechnest du mit 60, nicht mit 100. Bei Fahrzeiten zuerst bis zur vollen Stunde.'],
+g_rund:['Runden',NUR,'n3b','Schau nur auf die Ziffer rechts daneben: 0–4 abrunden, 5–9 aufrunden.'],
+g_proz:['Prozent von …',NUR,'n3b','1 % = durch 100. Dann mal die Prozentzahl. Schnell: 10 % = durch 10, 25 % = durch 4.'],
+g_pb:['Bruch → Prozent','Tippe nur die Prozentzahl.','n3b','Den Bruch auf Nenner 100 erweitern. Der Zähler ist die Prozentzahl.'],
+g_text:['Prozent im Alltag','Tippe nur die Zahl.','n3b','Rabatt ausrechnen und abziehen. Anteil: Teil durch Ganzes, dann mal 100.'],
+f_fl:['Flächenmasse','Tippe nur die Zahl.','n3c','Pro Schritt mal oder durch 100 (nicht 10): mm² – cm² – dm² – m² – a – ha – km².'],
+f_vol:['Volumenmasse','Tippe nur die Zahl.','n3c','Pro Schritt mal oder durch 1000. 1 dm³ = 1 l, 1 cm³ = 1 ml.'],
+f_kreis:['Kreisumfang','Rechne mit π ≈ 3.14. Tippe nur die Zahl.','n3c','U = π · d. Ist der Radius gegeben, zuerst verdoppeln.'],
+f_ein:['Einheiten verstehen','Wähle die richtige Antwort.','n3c','Länge: m · Fläche: m² (100er-Schritte) · Volumen: m³ (1000er-Schritte).'],
+n_ord:['Ganze Zahlen vergleichen','Welches Zeichen passt?','n6','Bei negativen Zahlen ist die mit dem kleineren Betrag grösser: −3 > −7.'],
+n_add:['Plus und minus mit negativen Zahlen',NUR+' Minus mit „-“.','n6','+ (−8) wird − 8, und − (−3) wird + 3. Dann auf der Zahlengeraden gehen.'],
+n_mul:['Mal und durch mit negativen Zahlen',NUR+' Minus mit „-“.','n6','Gleiche Vorzeichen → plus. Verschiedene Vorzeichen → minus.'],
+n_pot:['Potenzen von negativen Zahlen',NUR+' Minus mit „-“.','n6','(−3)² = 9, aber −3² = −9. Mit Klammer: gerade Hochzahl plus, ungerade minus.'],
+n_koo:['Koordinatensystem','','n6','Immer zuerst x (links/rechts), dann y (oben/unten).'],
+n_text:['Temperaturen','Tippe nur die Zahl. Minus mit „-“.','n6','Wärmer = plus, kälter = minus. Unterschied = Abstand auf der Zahlengeraden.'],
+a_re:['Rechteck: Umfang und Fläche','Tippe nur die Zahl.','n7','U = 2 · (a + b), A = a · b. Umfang = einmal rundherum, Fläche = was drin ist.'],
+a_dr:['Dreiecksfläche','Tippe nur die Zahl.','n7','A = g · h : 2. Das «durch 2» nicht vergessen.'],
+a_vi:['Parallelenviereck und Trapez','Tippe nur die Zahl.','n7','Parallelenviereck: g · h. Trapez: (a + c) : 2 · h. Die Höhe steht senkrecht, nicht schräg.'],
+a_rk:['Rückwärts rechnen','Tippe nur die Zahl.','n7','Seite = A : andere Seite. Beim Umfang zuerst halbieren, dann abziehen.'],
+a_ei:['Vierecke und Dreiecke','Wähle die richtige Antwort.','n7','Prüfe drei Sachen: Seiten gleich lang? Seiten parallel? Rechte Winkel?'],
+r_ver:['Terme vereinfachen','Fasse zusammen. Tippe den Term.','n8a','Nur gleiche Sorten: a zu a, b zu b, Zahl zu Zahl. Das Zeichen gehört zum Glied dahinter.'],
+r_mal:['Terme multiplizieren und dividieren','Tippe den Term. ² geht mit ^2.','n8a','Zahlen miteinander, Buchstaben miteinander: 2a · 3a = 6a².'],
+r_kl:['Klammern ausmultiplizieren','Tippe den Term ohne Klammer.','n8a','Die Zahl vor der Klammer mit jedem Glied in der Klammer multiplizieren.'],
+r_ein:['Einsetzen',NUR+' Minus mit „-“.','n8a','Negative Zahlen beim Einsetzen in Klammern schreiben: 5 · (−2) + 7.'],
+q_ei:['Einfache Gleichungen','Löse nach x auf. Tippe nur die Zahl.','n8b','Zuerst Plus/Minus weg, dann die Zahl vor dem x. Immer auf beiden Seiten.'],
+q_be:['Gleichungen mit x auf beiden Seiten','Löse nach x auf. Tippe nur die Zahl.','n8b','Zuerst das kleinere x auf beiden Seiten abziehen, dann wie gewohnt.'],
+q_kl:['Gleichungen mit Klammern','Löse nach x auf. Tippe nur die Zahl.','n8b','Durch die Zahl vor der Klammer teilen oder die Klammer ausmultiplizieren.'],
+q_tx:['Text → Gleichung','Stelle eine Gleichung auf und löse sie. Tippe nur die Zahl.','n8b','x = das Gesuchte. Satz für Satz übersetzen, Gleichung lösen, am Text kontrollieren.'],
+q_um:['Umformen und kontrollieren','Wähle die richtige Antwort.','n8b','Auf beiden Seiten das Gleiche tun. Probe: x einsetzen, beide Seiten müssen gleich sein.']};
+Object.keys(IN).forEach(k=>{TAGINFO[k]=[IN[k][0],IN[k][1]];TIPS[k]=[IN[k][2],IN[k][3]]});
+const A=(tag,n)=>T(IN[tag][0],IN[tag][1],tag,n);
+const EX=(id,name,sub,time,learn,goals,l)=>MS.exams.push({id,name,sub,time,learn,goals,tasks:l.map(([t,n])=>A(t,n))});
+EX('mathe-n2c','Kap. 2c · Teiler & Primzahlen','Teilbarkeit · Primfaktoren · ggT · kgV',30,'n2c',['Ich kenne die Teilbarkeitsregeln.','Ich erkenne Primzahlen und kann Zahlen in Primfaktoren zerlegen.','Ich kann ggT und kgV bestimmen und anwenden.'],[['t_teil',5],['t_prim',5],['t_anz',2],['t_pfz',4],['t_ggt',3],['t_kgv',3],['t_text',2]]);
+EX('mathe-n3a','Kap. 3a · Brüche & Diagramme','Bruchteile · kürzen · erweitern · vergleichen · Säulendiagramm',30,'n3a',['Ich kann Bruchteile erkennen und berechnen.','Ich kann Brüche kürzen, erweitern und vergleichen.','Ich kann ein Säulendiagramm lesen.'],[['b_bild',3],['b_von',4],['b_kz',4],['b_erw',4],['b_vgl',4],['b_dia',3]]);
+EX('mathe-n3b','Kap. 3b · Masse, Runden & Prozent','Längen · Gewichte · Zeit · runden · Prozent',40,'n3b',['Ich kann Längen, Gewichte, Hohlmasse und Zeiten umrechnen.','Ich kann runden.','Ich kann Prozente berechnen und mit Brüchen verbinden.'],[['g_len',4],['g_gew',4],['g_zeit',4],['g_rund',4],['g_proz',4],['g_pb',3],['g_text',3]]);
+EX('mathe-n3c','Kap. 3c · Fläche, Volumen & Kreis','Flächenmasse · Volumenmasse · Kreisumfang mit π',30,'n3c',['Ich kann Flächen- und Volumenmasse umrechnen.','Ich weiss, was π ist, und kann den Kreisumfang berechnen.'],[['f_fl',6],['f_vol',6],['f_kreis',4],['f_ein',4]]);
+EX('mathe-n6','Kap. 6 · Negative Zahlen & Koordinaten','Ordnen · + − · : · Potenzen · Koordinatensystem',35,'n6',['Ich kann ganze Zahlen ordnen.','Ich kann mit negativen Zahlen in allen vier Grundrechenarten rechnen.','Ich kann Punkte im Koordinatensystem ablesen.'],[['n_ord',4],['n_add',6],['n_mul',5],['n_pot',4],['n_koo',3],['n_text',2]]);
+EX('mathe-n7','Kap. 7 · Vierecke & Dreiecke','Umfang · Flächeninhalt · Eigenschaften',40,'n7',['Ich kann Umfang und Fläche von Rechteck und Quadrat berechnen.','Ich kann die Fläche von Dreieck, Parallelenviereck und Trapez berechnen.','Ich kenne die Eigenschaften der Vierecke.'],[['a_re',4],['a_dr',4],['a_vi',4],['a_rk',3],['a_ei',5]]);
+EX('mathe-n8a','Kap. 8a · Terme umformen','Zusammenfassen · multiplizieren · Klammern · einsetzen',35,'n8a',['Ich kann Terme vereinfachen.','Ich kann Klammern ausmultiplizieren.','Ich kann auch negative Zahlen einsetzen.'],[['r_ver',6],['r_mal',5],['r_kl',5],['r_ein',5]]);
+EX('mathe-n8b','Kap. 8b · Gleichungen','Umformen · x auf beiden Seiten · Klammern · Textaufgaben',45,'n8b',['Ich weiss, was eine Gleichung und eine Lösung ist.','Ich kann Gleichungen durch Umformen lösen.','Ich kann aus einem Text eine Gleichung aufstellen.'],[['q_um',4],['q_ei',5],['q_be',4],['q_kl',3],['q_tx',3]]);
+EX('mathe-n-gesamt','★ Fit für die 1. Sek (alles gemischt)','Je 1–2 Aufgaben aus allen acht neuen Themen',60,null,['Ich kann die Themen der 1. Sek gemischt lösen.'],[['t_pfz',1],['t_ggt',1],['t_kgv',1],['b_von',2],['b_kz',2],['g_len',2],['g_zeit',1],['g_proz',2],['f_fl',1],['f_vol',1],['f_kreis',1],['n_add',2],['n_mul',2],['n_koo',1],['a_re',2],['a_dr',1],['r_ver',2],['r_kl',1],['q_ei',2],['q_be',1],['q_tx',1]]);
+
+// ===== Lernpfad =====
+const zg=svg(320,54,`<line x1="8" x2="312" y1="22" y2="22" stroke="#1e1d1a" stroke-width="1.5"/>`+Array.from({length:13},(_,i)=>`<line x1="${16+i*24}" x2="${16+i*24}" y1="16" y2="28" stroke="#1e1d1a"/><text x="${16+i*24}" y="44" text-anchor="middle" ${i===6?'font-weight="700"':''}>${mi(i-6)}</text>`).join(''),'Zahlengerade von −6 bis 6');
+const LN=[
+{id:'n2c',t:'Kap. 2c · Teiler, Primzahlen, ggT & kgV',html:`
+<p>Ein <b>Teiler</b> geht ohne Rest auf: 4 ist ein Teiler von 12. Ein <b>Vielfaches</b> steht in der Reihe einer Zahl: 12, 24, 36 … sind Vielfache von 12.</p>
+<h4>Teilbarkeitsregeln</h4>
+${tbl(['durch','Regel','Beispiel'],[['2','letzte Ziffer gerade','73<b>8</b>'],['3','Quersumme durch 3 teilbar','372: 3 + 7 + 2 = 12 ✓'],['4','letzte zwei Ziffern durch 4 teilbar','7<b>28</b>'],['5','letzte Ziffer 0 oder 5','41<b>5</b>'],['6','durch 2 <b>und</b> durch 3','522'],['9','Quersumme durch 9 teilbar','882: 18 ✓'],['10','letzte Ziffer 0','93<b>0</b>']])}
+<h4>Primzahlen</h4>
+<p>Eine <b>Primzahl</b> hat genau zwei Teiler: 1 und sich selbst. Lerne sie bis 30: <b>2, 3, 5, 7, 11, 13, 17, 19, 23, 29</b>.</p>
+<h4>Primfaktorzerlegung</h4>
+<p>Teile immer durch die kleinste Primzahl, die aufgeht:<br>60 : 2 = 30 → 30 : 2 = 15 → 15 : 3 = 5 → 5 : 5 = 1<br><b>60 = 2 · 2 · 3 · 5 = 2² · 3 · 5</b></p>
+<h4>ggT und kgV</h4>
+${tbl(['','Bedeutung','12 = 2·2·3 und 18 = 2·3·3'],[['<b>ggT</b>','grösster gemeinsamer Teiler','gemeinsame Faktoren: 2 · 3 = <b>6</b>'],['<b>kgV</b>','kleinstes gemeinsames Vielfaches','jeder Faktor so oft wie nötig: 2 · 2 · 3 · 3 = <b>36</b>']])}
+<div class="merk"><b>Kontrolle:</b> ggT · kgV = Zahl 1 · Zahl 2. Hier: 6 · 36 = 216 = 12 · 18 ✓</div>
+<div class="trap"><b>Fallen:</b> 1 ist <b>keine</b> Primzahl. 2 ist die einzige gerade Primzahl. 51 = 3 · 17, 57 = 3 · 19 und 91 = 7 · 13 sehen aus wie Primzahlen, sind aber keine.</div>`,
+quiz:[mc('Welche Zahl ist eine Primzahl?',['1','29','51'],'29'),mc('Durch welche Zahl ist 471 teilbar?',['2','3','5'],'3','4 + 7 + 1 = 12'),mc('ggT(12, 20) =',['4','60','2'],'4'),mc('kgV(4, 6) =',['24','12','2'],'12'),mc('Zwei Lampen blinken alle 6 s und alle 9 s. Wann wieder zusammen?',['nach 18 s','nach 3 s','nach 54 s'],'nach 18 s','kgV(6, 9)')]},
+{id:'n3a',t:'Kap. 3a · Brüche & Diagramme',html:`
+<p>Bei ${br(3,4)} sagt der <b>Nenner</b> (unten), in wie viele gleiche Teile das Ganze geteilt ist, und der <b>Zähler</b> (oben), wie viele davon gemeint sind.</p>${bar(3,4)}
+<h4>Bruchteil von einer Zahl</h4><p>${br(3,4)} von 20: zuerst 20 : 4 = 5, dann 5 · 3 = <b>15</b>.</p>
+<h4>Erweitern und kürzen</h4>
+${tbl(['','So geht es','Beispiel'],[['<b>Erweitern</b>','oben und unten mal die gleiche Zahl',`${br(3,4)} = ${br(9,12)} (mal 3)`],['<b>Kürzen</b>','oben und unten durch die gleiche Zahl',`${br(12,18)} = ${br(2,3)} (durch 6)`]])}
+<p>Der Wert bleibt dabei gleich. Ganz gekürzt ist der Bruch, wenn du durch den <b>ggT</b> teilst.</p>
+<h4>Vergleichen</h4><p>${br(3,4)} oder ${br(2,3)}? Gleicher Nenner 12: ${br(9,12)} und ${br(8,12)}. Also ${br(3,4)} &gt; ${br(2,3)}.</p>
+<h4>Säulendiagramm lesen</h4>${dia(DIA[0])}<p>Geh von der Oberkante der Säule nach links zur Skala. «Di» endet in der Mitte zwischen 40 und 50, also bei <b>45</b>.</p>
+<div class="trap"><b>Fallen:</b> Ein grösserer Nenner heisst <b>kleinere</b> Teile: ${br(1,4)} &lt; ${br(1,3)}. Nie nur oben oder nur unten kürzen.</div>`,
+quiz:[mc('2/5 von 30 =',['12','15','6'],'12','30 : 5 · 2'),mc('10/15 gekürzt =',['2/3','5/3','2/5'],'2/3'),mc('Was ist grösser?',['1/3','1/4'],'1/3'),mc('3/4 = ?/20',['15','12','19'],'15','mal 5')]},
+{id:'n3b',t:'Kap. 3b · Masse, Runden & Prozent',html:`
+<h4>Einheiten</h4>
+${tbl(['','Umrechnung'],[['<b>Länge</b>','1 km = 1000 m · 1 m = 10 dm = 100 cm = 1000 mm'],['<b>Gewicht</b>','1 t = 1000 kg · 1 kg = 1000 g'],['<b>Hohlmass</b>','1 hl = 100 l · 1 l = 10 dl = 100 cl = 1000 ml'],['<b>Zeit</b>','1 d = 24 h · 1 h = 60 min = 3600 s']])}
+<div class="merk"><b>Merke:</b> In eine <b>kleinere</b> Einheit → <b>mal</b> (es braucht mehr davon). In eine <b>grössere</b> → <b>durch</b>.</div>
+<h4>Runden</h4><p>Schau nur auf die Ziffer rechts daneben: 0–4 abrunden, 5–9 aufrunden. 3472 auf Hunderter: die 7 rundet auf → <b>3500</b>.</p>
+<h4>Prozent</h4><p><b>1 % = ein Hundertstel</b>. 15 % von 200: 1 % ist 2, also 15 · 2 = <b>30</b>.</p>
+${tbl(['Prozent','Bruch','Schnell rechnen'],[['50 %',br(1,2),'durch 2'],['25 %',br(1,4),'durch 4'],['20 %',br(1,5),'durch 5'],['10 %',br(1,10),'durch 10'],['75 %',br(3,4),'durch 4, mal 3']])}
+<p><b>Rabatt:</b> Jacke 80 Fr., 25 % Rabatt → 20 Fr. weniger → du bezahlst <b>60 Fr.</b><br><b>Anteil:</b> 5 von 25 Kindern = ${br(5,25)} = ${br(20,100)} = <b>20 %</b>.</p>
+<div class="trap"><b>Fallen:</b> 1.5 h sind <b>90</b> Minuten, nicht 150. 1 h 30 min ist 1.5 h, nicht 1.3 h. Beim Rabatt wird oft nach dem Endpreis gefragt, nicht nach dem Rabatt.</div>`,
+quiz:[mc('3.5 kg =',['350 g','3500 g','35 g'],'3500 g'),mc('0.25 h =',['25 min','15 min','20 min'],'15 min','60 : 4'),mc('25 % von 80 =',['20','25','55'],'20'),mc('2.96 auf Zehntel gerundet:',['2.9','3.0','3.1'],'3.0'),mc('3/5 =',['35 %','60 %','53 %'],'60 %')]},
+{id:'n3c',t:'Kap. 3c · Fläche, Volumen & Kreis',html:`
+<h4>Warum 100 und 1000?</h4><p>1 cm = 10 mm. Ein Quadrat von 1 cm Seite hat also 10 · 10 = <b>100 mm²</b>, ein Würfel 10 · 10 · 10 = <b>1000 mm³</b>.</p>
+${tbl(['','Schritt','Reihe'],[['<b>Länge</b>','10','mm – cm – dm – m'],['<b>Fläche</b>','100','mm² – cm² – dm² – m² – a – ha – km²'],['<b>Volumen</b>','1000','mm³ – cm³ – dm³ – m³']])}
+<div class="merk"><b>Liter und Volumen:</b> 1 dm³ = <b>1 l</b> · 1 cm³ = <b>1 ml</b> · 1 m³ = <b>1000 l</b><br><b>Land:</b> 1 a = 10 m · 10 m = 100 m² · 1 ha = 100 m · 100 m = 10’000 m²</div>
+<h4>Kreis</h4>${svg(170,130,`<circle cx="65" cy="65" r="55" ${FL} ${LI}/><line x1="10" x2="120" y1="65" y2="65" stroke="#b23b2e" stroke-width="2"/><circle cx="65" cy="65" r="3"/><text x="65" y="58" text-anchor="middle" fill="#b23b2e">d = 2 · r</text>`,'Kreis mit Durchmesser d')}
+<p>Der Umfang ist immer etwa 3.14-mal so lang wie der Durchmesser. Diese Zahl heisst <b>π</b> (Pi).</p>
+<p style="font-size:18px"><b>U = π · d</b> &nbsp;oder&nbsp; <b>U = 2 · π · r</b></p><p>d = 10 cm → U ≈ 3.14 · 10 = <b>31.4 cm</b></p>
+<div class="trap"><b>Fallen:</b> 1 m² sind <b>nicht</b> 100 cm², sondern 10’000 cm². Ist der Radius gegeben, zuerst verdoppeln.</div>`,
+quiz:[mc('1 m² = … dm²',['10','100','1000'],'100'),mc('1 dm³ =',['1 l','10 l','1 ml'],'1 l'),mc('Radius 5 cm. Umfang?',['15.7 cm','31.4 cm','78.5 cm'],'31.4 cm','d = 10 cm'),mc('3 ha =',['300 m²','3000 m²','30’000 m²'],'30’000 m²')]},
+{id:'n6',t:'Kap. 6 · Negative Zahlen & Koordinaten',html:`
+<p>Links von 0 stehen die <b>negativen Zahlen</b>. Weiter rechts heisst <b>grösser</b>: −3 &gt; −7.</p>${zg}
+<p>Die <b>Gegenzahl</b> liegt gleich weit auf der anderen Seite von 0: Die Gegenzahl von 4 ist −4.</p>
+<h4>Addieren und subtrahieren</h4>
+${tbl(['Regel','Beispiel'],[['+ (−) wird <b>−</b>','5 + (−8) = 5 − 8 = <b>−3</b>'],['− (−) wird <b>+</b>','6 − (−3) = 6 + 3 = <b>9</b>'],['plus = nach rechts','−7 + 10 = <b>3</b>'],['minus = nach links','−2 − 5 = <b>−7</b>']])}
+<h4>Multiplizieren und dividieren</h4>
+${tbl(['Vorzeichen','Ergebnis','Beispiel'],[['gleich','<b>+</b>','−4 · (−6) = 24'],['verschieden','<b>−</b>','−24 : 6 = −4']])}
+<h4>Potenzen</h4><p>(−2)⁴ = 16 (gerade Hochzahl → plus) · (−2)³ = −8 (ungerade → minus)</p>
+<h4>Koordinatensystem</h4>${koo(3,2)}<p>P liegt 3 nach rechts und 2 nach oben: <b>P(3/2)</b>. Zuerst x, dann y.</p>
+<div class="trap"><b>Fallen:</b> −3² = −9, aber (−3)² = 9. «Minus und minus gibt plus» gilt bei · und : oder bei −(−), <b>nicht</b> bei −2 − 5 = −7.</div>`,
+quiz:[mc('4 − 9 =',['5','−5','−13'],'−5'),mc('−5 − (−9) =',['4','−14','−4'],'4','−5 + 9'),mc('−7 · (−3) =',['−21','21','−10'],'21'),mc('−4² =',['16','−16'],'−16','ohne Klammer'),mc('Q liegt 2 nach links und 4 nach oben.',['Q(−2/4)','Q(4/−2)','Q(2/4)'],'Q(−2/4)')]},
+{id:'n7',t:'Kap. 7 · Vierecke & Dreiecke',html:`
+<p><b>Umfang U</b> = einmal rundherum (cm). <b>Flächeninhalt A</b> = wie viel Platz drin ist (cm²).</p>
+${tbl(['Figur','Fläche A','Beispiel'],[['<b>Quadrat</b>','s · s','s = 6: 36 cm²'],['<b>Rechteck</b>','a · b','8 · 5 = 40 cm²'],['<b>Parallelenviereck</b>','g · h','9 · 4 = 36 cm²'],['<b>Dreieck</b>','g · h : 2','8 · 5 : 2 = 20 cm²'],['<b>Trapez</b>','(a + c) : 2 · h','(10 + 6) : 2 · 4 = 32 cm²']])}
+<p>Rechteck: <b>U = 2 · (a + b)</b>, Quadrat: <b>U = 4 · s</b>.</p>
+<h4>Warum beim Dreieck «durch 2»?</h4>${dr(8,5)}<p>Zwei gleiche Dreiecke ergeben zusammen ein Parallelenviereck mit g · h. Ein Dreieck ist die Hälfte davon.</p>
+<h4>Vierecke erkennen</h4>
+${tbl(['Viereck','Eigenschaften'],[['<b>Quadrat</b>','4 gleiche Seiten, 4 rechte Winkel'],['<b>Rechteck</b>','4 rechte Winkel'],['<b>Rhombus</b>','4 gleiche Seiten'],['<b>Parallelenviereck</b>','2 Paare paralleler Seiten'],['<b>Trapez</b>','1 Paar paralleler Seiten'],['<b>Drachen</b>','2 Paare gleich langer Nachbarseiten']])}
+<div class="merk"><b>Rückwärts:</b> A = 40, b = 8 → a = 40 : 8 = 5. &nbsp; U = 30, a = 9 → 30 : 2 = 15, 15 − 9 = 6.</div>
+<div class="trap"><b>Fallen:</b> Die Höhe steht immer <b>senkrecht</b> auf der Grundseite, sie ist nicht die schräge Seite. Umfang in cm, Fläche in cm².</div>`,
+quiz:[mc('Rechteck 7 cm × 3 cm: Umfang?',['10 cm','20 cm','21 cm'],'20 cm'),mc('Dreieck g = 10, h = 4: Fläche?',['40','20','14'],'20'),mc('Parallelenviereck g = 6, h = 5: Fläche?',['30','15','22'],'30'),mc('Welches Viereck hat 4 gleiche Seiten, aber keine rechten Winkel?',['Rhombus','Rechteck','Trapez'],'Rhombus')]},
+{id:'n8a',t:'Kap. 8a · Terme umformen',html:`
+<p>Das baut auf Kap. 2b auf. Jetzt machst du Terme <b>kürzer</b>, ohne dass sich ihr Wert ändert.</p>
+<h4>Zusammenfassen: nur gleiche Sorten</h4><p>3a + 5b − a − 2b: die a sind 3a − a = 2a, die b sind 5b − 2b = 3b → <b>2a + 3b</b></p>
+<div class="merk"><b>Bild:</b> 3 Äpfel + 5 Bananen kannst du nicht zu «8 Apfelbananen» zusammenzählen. Genauso bleibt 3a + 5b stehen.</div>
+<h4>Multiplizieren und dividieren</h4>
+${tbl(['Term','Ergebnis','Warum'],[['3a · 4','<b>12a</b>','3 · 4 = 12'],['2a · 3a','<b>6a²</b>','2 · 3 = 6, a · a = a²'],['4a · 2b','<b>8ab</b>','4 · 2 = 8'],['12a : 3','<b>4a</b>','12 : 3 = 4']])}
+<h4>Klammern ausmultiplizieren</h4><p>4 · (2b − 3) = 4 · 2b − 4 · 3 = <b>8b − 12</b> (Distributivgesetz)</p>
+<h4>Negative Zahlen einsetzen</h4><p>5b + 7 für b = −2: 5 · (−2) + 7 = −10 + 7 = <b>−3</b></p>
+<div class="trap"><b>Fallen:</b> a + a = 2a, aber a · a = a². Bei 3 · (a + 4) auch die 4 multiplizieren: 3a + 12, nicht 3a + 4. a heisst 1a: 8a − a = 7a, nicht 8.</div>`,
+quiz:[mc('6a − a =',['6','5a','6a'],'5a'),mc('a · a =',['2a','a²'],'a²'),mc('3 · (a + 5) =',['3a + 5','3a + 15','8a'],'3a + 15'),mc('2a + 3b =',['5ab','bleibt 2a + 3b'],'bleibt 2a + 3b'),mc('4a + 1 für a = −2:',['−7','9','7'],'−7')]},
+{id:'n8b',t:'Kap. 8b · Gleichungen',html:`
+<p>Eine <b>Gleichung</b> ist wie eine Waage: links und rechts liegt gleich viel. Machst du auf <b>beiden Seiten das Gleiche</b>, bleibt sie im Gleichgewicht. Das heisst <b>Äquivalenzumformung</b>.</p>
+<h4>So löst du</h4>
+${tbl(['4x − 3 = 17','Schritt'],[['4x = 20','+ 3 auf beiden Seiten'],['<b>x = 5</b>',': 4 auf beiden Seiten'],['4 · 5 − 3 = 17 ✓','Probe: einsetzen']])}
+<h4>x auf beiden Seiten</h4>
+${tbl(['5x + 3 = 2x + 15','Schritt'],[['3x + 3 = 15','− 2x'],['3x = 12','− 3'],['<b>x = 4</b>',': 3']])}
+<h4>Mit Klammer</h4><p>3 · (x − 2) = 12 → durch 3: x − 2 = 4 → + 2: <b>x = 6</b></p>
+<h4>Vom Text zur Gleichung</h4><p>«Lia ist 3 Jahre älter als Tim. Zusammen sind sie 29.»</p><ol><li>x = Alter von Tim, Lia = x + 3</li><li>x + (x + 3) = 29</li><li>2x + 3 = 29 → 2x = 26 → <b>x = 13</b></li><li>Kontrolle: 13 + 16 = 29 ✓</li></ol>
+<div class="merk"><b>Reihenfolge:</b> Klammer weg → x auf eine Seite → Zahlen auf die andere → durch die Zahl vor dem x → Probe.</div>
+<div class="trap"><b>Fallen:</b> Immer <b>beide</b> Seiten verändern. Die Umkehrung von − 3 ist + 3. Bei 4x = 20 wird geteilt, nicht 4 abgezogen.</div>`,
+quiz:[mc('x + 8 = 14. x =',['6','22'],'6'),mc('5x = 35. x =',['30','7','40'],'7'),mc('3x − 4 = 11. x =',['5','7','15'],'5','15 : 3'),mc('6x = 4x + 10. x =',['1','5','10'],'5','2x = 10'),mc('2 · (x + 1) = 12. x =',['5','6','11'],'5','x + 1 = 6')]}];
+LN.forEach(s=>MS.learn.push(s));
+MS.sub='Kap. 2a & 2b · neu: 8 Themen für die 1. Sek (Kap. 2c bis 8b)';
+MS.learnDesc='Kap. 2a und 2b: je 6 Schritte. Neu für die 1. Sek: Teiler & Primzahlen → Brüche → Masse & Prozent → Fläche & Volumen → negative Zahlen → Vierecke & Dreiecke → Terme umformen → Gleichungen. Jeder Schritt mit Merkkasten, Fallen und Mini-Test.';
 }
 
 // ---------- v11/v12 (v12: natürliche Stimme Piper fr-siwis): Französisch – Adjektive & Zahlen (Prüfung Frau Gumy, Unité 1 & 2, cahier jaune, dd7 S. 64) ----------
@@ -3626,7 +3896,7 @@ const DKEY='lp_uebungen_v1';
 function drillStore(){try{return JSON.parse(localStorage.getItem(DKEY))||{}}catch(e){return{}}}
 function drillSave(tag,score,total){const s=drillStore();const o=s[tag]||{best:0,rounds:0};o.rounds++;
  if(score/total>=(o.best||0))o.best=score/total;o.last=score+'/'+total;s[tag]=o;try{localStorage.setItem(DKEY,JSON.stringify(s))}catch(e){}}
-const plain=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+const plain=s=>String(s||'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 // Themen eines Fachs: nach Prüfung gruppiert, jedes Thema nur einmal
 function drillTopics(S){const seen=new Set(),groups=[];
  S.exams.forEach(ex=>{if(/(gesamt|schwer)$/.test(ex.id)||/-b$|b$/.test(ex.id)&&S.exams.some(e=>e.id===ex.id.replace(/-?b$/,'')))return;
@@ -3645,10 +3915,10 @@ const tagRule=t=>(TIPS[t]&&TIPS[t][1])||'';
 // Antwortmöglichkeiten für Tipp-Aufgaben bauen (für die leichten Stufen)
 function distractors(S,tag,it){const acc=accepts(it).map(a=>norm(a,it));const ans=it.a[0];
  const lw=s=>String(s).toLowerCase().replace(/[^a-zäöüéèàç]/g,'');
- const c=new Map();const push=v=>{v=String(v);const n=norm(v,it),l=lw(v);if(!n||acc.includes(n)||c.has(l))return;c.set(l,v)};
+ const c=new Map();const push=v=>{v=String(v);const n=norm(v,it),l=/\d/.test(v)?n:lw(v);if(!n||acc.includes(n)||c.has(l))return;c.set(l,v)};
  const q=plain(it.q);if(q&&!/_{2,}/.test(q)&&!/[(→…]| \/ /.test(q)&&Math.abs(q.length-ans.length)<=Math.max(4,ans.length*.5))push(q);
  const qFirst=[...c.values()];
- drillPool(S,tag).forEach(({it:o})=>{if(o.t==='txt')o.a.forEach(push)});
+ drillPool(S,tag).forEach(({it:o})=>{if(o.t==='txt')(/\d/.test(o.a[0])?o.a.slice(0,1):o.a).forEach(push)});
  const rest=[...c.values()].filter(v=>!qFirst.includes(v));
  const L=ans.length;rest.sort((a,b)=>Math.abs(a.length-L)-Math.abs(b.length-L));
  return qFirst.concat(shuffle(rest.slice(0,6)));}
