@@ -9,7 +9,7 @@
 <meta property="og:description" content="Üben und Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<!-- lernplattform_v29 -->
+<!-- lernplattform_v30 -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -249,7 +249,7 @@ header .warnnote{opacity:1;font-size:12.5px}
 </head>
 <body>
 <header id="top">
-<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v29</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
+<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v30</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
 <div class="chip" id="chip"><span id="av" class="av" style="display:none"></span><span id="cname" class="cname"></span><button id="gl" class="btn sec" style="display:none">Mit Google anmelden</button></div></div>
 <div class="tabs" id="tabs" role="tablist"><button type="button" class="tab" id="tabF" role="tab">📚 Fächer</button><button type="button" class="tab" id="tabP" role="tab">📈 Fortschritt</button><button type="button" class="tab" id="tabA" role="tab" style="display:none">🛠️ Admin</button></div><button id="xvb" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button>
 <p id="acct" class="acct">Verbinde …</p><p id="note" class="acct warnnote" style="display:none"></p>
@@ -3420,10 +3420,11 @@ const allExams=()=>SUBJECTS.reduce((a,s)=>a.concat(s.exams),[]);
 
 // ---- Speicher: Versuche (Konto-Datenbank oder localStorage) ----
 const LKEY='lp_v1_attempts';
+const PASS_PCT=75; // ab so viel Prozent gilt eine Prüfung als bestanden
 let memLocal=[],dbAtt=[],dbc=null,uidc=null;
 function readLocal(){try{const v=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(v)&&v.length)return v}catch(e){}return memLocal.slice()}
 function writeLocal(a){memLocal=a.slice();try{if(a.length)localStorage.setItem(LKEY,JSON.stringify(a));else localStorage.removeItem(LKEY)}catch(e){}}
-function allAttempts(){const m=new Map();readLocal().forEach(a=>{if(a&&a.id)m.set(a.id,a)});dbAtt.forEach(a=>{if(a&&a.id)m.set(a.id,a)});return[...m.values()]}
+function allAttempts(){const m=new Map();readLocal().forEach(a=>{if(a&&a.id)m.set(a.id,a)});dbAtt.forEach(a=>{if(a&&a.id)m.set(a.id,a)});return[...m.values()].map(a=>!a.pending&&!a.passed&&Number(a.pct)>=PASS_PCT?Object.assign({},a,{passed:true}):a)}
 const dateMs=a=>Date.parse(a.date)||0;
 function examStatus(examId,at){const l=at.filter(a=>a.examId===examId).sort((x,y)=>dateMs(x)-dateMs(y));
  return{pass:l.some(a=>a.passed===true),last:l.length?Math.round(Number(l[l.length-1].pct)||0):null,n:l.length}}
@@ -3633,7 +3634,7 @@ function drawStart(){const at=allAttempts();
 }
 // ---- Fach: Übersicht der Prüfungen ----
 function drawFach(){const at=allAttempts(),S=SUBJECTS[curS];
- let h=`<p class="lead"><b>${esc(S.name)}</b> – Wähle eine Prüfung. Du bekommst zuerst die Lernziele, dann startet die Zeit. Bestanden ist eine Prüfung erst, wenn alles richtig ist – bei Fehlern übst du mit neuen Aufgaben nach.</p><div class="cards">`;
+ let h=`<p class="lead"><b>${esc(S.name)}</b> – Wähle eine Prüfung. Du bekommst zuerst die Lernziele, dann startet die Zeit. Bestanden ist eine Prüfung ab ${PASS_PCT} % – Fehler kannst du mit neuen Aufgaben nachüben.</p><div class="cards">`;
  if(S.learn)h+=`<button class="card learn" id="lm"><b>${S.learnTitle||'📖 Lernmodus – alle Theorie'}</b><span class="cs">${S.learnDesc||`Wortarten erkennen, Fälle bestimmen, welche Verben und Präpositionen welchen Fall verlangen, Fragen, Tricks und Fallen – mit Mini-Tests ohne Zeitdruck`}</span><span class="st">Theorie lernen, dann Prüfung machen</span></button>`;
  S.exams.forEach((ex,i)=>{const s=examStatus(ex.id,at);const sp=/gesamt$/.test(ex.id);
   const status=s.pass?'✓ Bestanden':(s.last!==null?`Letzter Versuch: ${s.last} %`:'Noch nicht gemacht');
@@ -3645,7 +3646,7 @@ function drawFach(){const at=allAttempts(),S=SUBJECTS[curS];
 function drawIntro(){const ex=SUBJECTS[curS].exams[cur];
  main.innerHTML=`<div class="exam"><h2>${ex.name}</h2><div class="meta"><span>${ex.sub}</span><span>⏱ ${ex.time} Min.</span><span>Total ${examMax(ex)} Punkte</span></div>
  <div class="goals"><b>Lernziele</b><ul>${ex.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
- <div class="rules"><b>Regeln</b><br>Wenn die Zeit abläuft, wird automatisch abgegeben. Bestanden ist die Prüfung, wenn alles richtig ist. Bei Fehlern bekommst du eine Nachübung mit neuen Aufgaben zu genau diesen Themen.<br><b>Kein Tab- oder App-Wechsel:</b> Wenn du die Seite während der Prüfung verlässt, wird die Prüfung gesperrt. Weitermachen kannst du nur mit dem Passwort. Die Zeit läuft dabei weiter.</div>
+ <div class="rules"><b>Regeln</b><br>Wenn die Zeit abläuft, wird automatisch abgegeben. Bestanden ist die Prüfung ab ${PASS_PCT} %. Bei Fehlern bekommst du eine Nachübung mit neuen Aufgaben zu genau diesen Themen.<br><b>Kein Tab- oder App-Wechsel:</b> Wenn du die Seite während der Prüfung verlässt, wird die Prüfung gesperrt. Weitermachen kannst du nur mit dem Passwort. Die Zeit läuft dabei weiter.</div>
  <div class="bar"><button class="btn big" id="start">Prüfung starten</button>${ex.learn?'<button class="btn sec" id="th">📖 Theorie dazu</button>':''}<button class="btn sec" id="bk">Zurück zum Fach</button></div></div>`;
  $('start').onclick=()=>startExam(curS,cur);if($('th'))$('th').onclick=()=>nav('learn',curS,ex.learn);$('bk').onclick=()=>nav('fach',curS);}
 // ---- Start ----
@@ -3745,10 +3746,10 @@ function grade(){if(!run||run.graded)return;run.graded=true;stopTimer();
    $('vh').onclick=()=>nav('fach',curS);}
   else{const tags=[...new Set(wrong.map(r=>r.tag))];
    const titles=tags.map(t=>(TAGINFO[t]&&TAGINFO[t][0])||t);
-   const rd=buildRound(wrong);
-   vd.className='verdict v-bad';vd.innerHTML=`<h3>Noch nicht bestanden – ${wrong.length} Fehler</h3><p style="margin:0">Hier gab es Fehler:</p><ul>${titles.map(t=>`<li>${t}</li>`).join('')}</ul><button class="btn" id="vr">Nachübung starten (${rd.n} Aufgaben)</button><button class="btn sec" id="vh">Zum Fach</button>`+tipsHtml(wrong);
+   const rd=buildRound(wrong),okp=pct>=PASS_PCT;
+   vd.className='verdict '+(okp?'v-ok':'v-bad');vd.innerHTML=`<h3>${okp?'✓ Bestanden!':'Noch nicht bestanden'} – ${pct} %, ${wrong.length} Fehler</h3>${okp?'':`<p style="margin:0 0 8px">Du brauchst mindestens ${PASS_PCT} %.</p>`}<p style="margin:0">Hier gab es Fehler:</p><ul>${titles.map(t=>`<li>${t}</li>`).join('')}</ul><button class="btn" id="vr">Nachübung starten (${rd.n} Aufgaben)</button><button class="btn sec" id="vh">Zum Fach</button>`+tipsHtml(wrong);
    vd.querySelectorAll('.lt').forEach(b=>b.onclick=()=>nav('learn',subjOfLearn(b.dataset.l),b.dataset.l));
-   run.saved=true;save({p,tot,pct,note,passed:false,titles});
+   run.saved=true;save({p,tot,pct,note,passed:okp,titles});
    $('vr').onclick=()=>{startRound(rd)};$('vh').onclick=()=>nav('fach',curS);}
  };
  main.querySelectorAll('.self').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');upd()}));
@@ -3809,7 +3810,7 @@ function chartSvg(pcts){
  s+=`<line x1="${L}" x2="${W-R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--mute)" stroke-width="1" stroke-dasharray="4 3"/>`;
  s+=`<text x="${L-5}" y="${y(100)+3}" text-anchor="end" fill="var(--mute)">100 %</text><text x="${L-5}" y="${y(0)+3}" text-anchor="end" fill="var(--mute)">0 %</text>`;
  if(n>1)s+=`<polyline points="${pcts.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
- pcts.forEach((v,i)=>{s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i===n-1?4.5:3.5}" fill="${v>=100?'var(--ok)':'var(--acc)'}"/>`});
+ pcts.forEach((v,i)=>{s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i===n-1?4.5:3.5}" fill="${v>=PASS_PCT?'var(--ok)':'var(--acc)'}"/>`});
  const lx=x(n-1),lv=pcts[n-1];
  s+=`<text x="${(lx>W-60?lx+6:lx).toFixed(1)}" y="${(y(lv)-8).toFixed(1)}" text-anchor="${lx>W-60?'end':'middle'}" fill="var(--ink)" font-weight="600">${lv} %</text></svg>`;
  return s;}
