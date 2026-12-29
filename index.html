@@ -9,7 +9,7 @@
 <meta property="og:description" content="Üben und Prüfungen mit automatischer Korrektur, Musterlösungen und gespeichertem Fortschritt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
-<!-- lernplattform_v31 -->
+<!-- lernplattform_v32 -->
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -249,7 +249,7 @@ header .warnnote{opacity:1;font-size:12.5px}
 </head>
 <body>
 <header id="top">
-<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v31</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
+<div class="tb"><div class="brand"><h1>Adrians Lernplattform</h1><small class="ver">v32</small><a href="#" id="homeLink" class="back" style="display:none">← Übersicht</a></div>
 <div class="chip" id="chip"><span id="av" class="av" style="display:none"></span><span id="cname" class="cname"></span><button id="gl" class="btn sec" style="display:none">Mit Google anmelden</button></div></div>
 <div class="tabs" id="tabs" role="tablist"><button type="button" class="tab" id="tabF" role="tab">📚 Fächer</button><button type="button" class="tab" id="tabP" role="tab">📈 Fortschritt</button><button type="button" class="tab" id="tabA" role="tab" style="display:none">🛠️ Admin</button></div><button id="xvb" type="button" hidden aria-hidden="true" tabindex="-1" style="display:none!important"></button>
 <p id="acct" class="acct">Verbinde …</p><p id="note" class="acct warnnote" style="display:none"></p>
@@ -3627,6 +3627,41 @@ const EX=[
  tasks:[A('g_buch',BUCH.slice(5,8)),A('g_gut',GUT.slice(6,9)),A('g_o1',[O_BUCH]),A('g_welt',WELT.slice(8,12)),A('g_vor',VOR.slice(6,9)),A('g_wer',WER.slice(7,13)),A('g_tord',TORD.slice(4,6)),A('g_o4',[O_TOR]),
   A('g_azin',AZIN.slice(7,11)),A('g_erob',EROB.slice(5,8)),A('g_kult',KULT.slice(5,7)),A('g_aus',AUS.slice(7,10)),A('g_o7',[O_DREI]),A('g_kars',KARS.slice(0,5)),A('g_spr',SPR.slice(8,12)),A('g_facs',FACS.slice(0,5))]}];
 
+// v32: fünf feste Versionen A–E mit eigenen Fragen
+BUCH.push(mc('Wie nennt man ein Buch, das von Hand geschrieben wurde?',['Handschrift','Flugblatt','Holzschnitt'],'Handschrift'),
+ mc('Womit schrieben die Mönche?',['mit Feder und Tinte','mit Bleistift und Gummi','mit Metalllettern und Presse'],'mit Feder und Tinte'));
+WELT.push(mc('Wer berechnete schon in der Antike den Umfang der Erde?',['Eratosthenes','Kolumbus','Galilei'],'Eratosthenes'),
+ mc('Was entdeckte Galilei mit seinem Fernrohr?',['Monde, die um den Jupiter kreisen','einen Seeweg nach Indien','die Rückseite der Sonne'],'Monde, die um den Jupiter kreisen','Also kreist nicht alles um die Erde.'));
+VOR.push(mc('Welche Waren aus Asien waren in Europa besonders begehrt?',['Gewürze und Seide','Kartoffeln und Mais','Wolle und Holz'],'Gewürze und Seide'));
+WER.push(...many(WERO,[['Mit ihm segelte zum ersten Mal ein Europäer um ganz Afrika herum bis nach Indien.','da Gama'],['Er unternahm sieben grosse Reisen im Indischen Ozean.','Zheng He'],
+ ['Er kam aus Genua und überzeugte die spanische Königin Isabella von seinem Plan.','Kolumbus'],['Er gab dem Pazifik seinen Namen («stiller Ozean»).','Magellan'],
+ ['Er stellte an der Westküste Afrikas Steinsäulen mit dem portugiesischen Wappen auf.','Cão'],['Er zeigte, dass man von Portugal aus um die Südspitze Afrikas segeln kann.','Diaz','1488, zehn Jahre vor da Gama']]));
+KULT.push(mc('Wozu wurden viele Indigene von den Spaniern gezwungen?',['zur Arbeit in Minen und auf Feldern','zum Bau von Schiffen für China','zum Studium an Universitäten'],'zur Arbeit in Minen und auf Feldern'),
+ mc('Welche Krankheit brachten die Europäer nach Amerika?',['die Pocken','den Sonnenbrand','die Höhenkrankheit'],'die Pocken'));
+EROB.push(...many(['Cortés','Pizarro'],[['Er landete 1519 an der Küste von Mexiko.','Cortés'],['Er zog in die Anden, um das Gold der Inka zu holen.','Pizarro']]));
+EROW.push(mc('Was passierte nach der Eroberung mit den Reichen der Azteken und Inka?',['Sie wurden spanische Kolonien.','Sie wurden Teil von Portugal.','Sie blieben unabhängige Staaten.'],'Sie wurden spanische Kolonien.'));
+AZIN.push(...many(['Azteken','Inka'],[['Der Herrscher hiess «Sapa Inka» und galt als Sohn der Sonne.','Inka'],['An der Stelle ihrer Hauptstadt liegt heute Mexiko-Stadt.','Azteken'],['Läufer (Chasquis) brachten Nachrichten durch das ganze Reich.','Inka']]));
+HOCH.push(mc('Was zeigt, dass die Inka ihr Reich gut verwalteten?',['Vorratslager, Strassen und Boten','Feuerwaffen, Pferde und Kanonen','Karavellen, Kompass und Seekarten'],'Vorratslager, Strassen und Boten'),
+ mc('Was gehört NICHT zu den Leistungen der Azteken?',['Druckerpressen aus Metall','ein genauer Kalender','grosse Tempelpyramiden'],'Druckerpressen aus Metall'));
+AUS.push(...many(['wirtschaftlich','religiös','gesellschaftlich'],[['Silber aus der Mine von Potosí macht Spanien reich.','wirtschaftlich'],['In den Kolonien entstehen Klöster und Missionsstationen.','religiös'],['Die Herkunft entscheidet, welche Rechte ein Mensch hat.','gesellschaftlich']]));
+DREI.push(...many(DRO,[['Menschen, die auf Plantagen arbeiten mussten','Afrika → Amerika']]));
+DREW.push(mc('Warum heisst er «Dreieckshandel»?',['Die drei Schiffsrouten bilden auf der Karte ein Dreieck.','Die Schiffe hatten dreieckige Segel aus Baumwolle.','Es waren immer genau drei Schiffe unterwegs.'],'Die drei Schiffsrouten bilden auf der Karte ein Dreieck.'));
+const NEU=[
+ ['g_o8','Azteken und Inka vergleichen','g4','Wo? Hauptstadt? Besonderes?','Vergleiche die Azteken und die Inka. Schreib auf, wo sie lebten, wie ihre Hauptstadt hiess und warum sie eine Hochkultur waren.','<p>Die Azteken lebten im heutigen Mexiko, ihre Hauptstadt war Tenochtitlan. Die Inka lebten in den Anden, ihre Hauptstadt war Cusco. Beide hatten grosse Städte, eine Verwaltung und eine Religion mit Tempeln. Die Azteken hatten eine Bilderschrift, die Inka Knotenschnüre und ein grosses Strassennetz.</p><p class="e">1 P. Orte · 1 P. Hauptstädte · 1 P. Merkmale einer Hochkultur.</p>'],
+ ['g_o9','Vor und nach Gutenberg','g1','von Hand, langsam, teuer → Druck, schnell, billiger','Vergleiche: Wie stellte man ein Buch vor Gutenberg her, und was war mit seinem Buchdruck anders?','<p>Vorher schrieben Mönche die Bücher von Hand ab. Das dauerte Monate und war teuer. Gutenberg setzte die Seiten aus beweglichen Metalllettern zusammen und druckte sie mit einer Presse. So konnte man viele gleiche Bücher schnell und billiger herstellen.</p><p class="e">1 P. Abschreiben von Hand · 1 P. bewegliche Lettern oder Presse · 1 P. Vorteil.</p>'],
+ ['g_o10','Kolumbus und da Gama','g3','Gleiches Ziel (Indien), andere Richtung.','Kolumbus und da Gama hatten das gleiche Ziel. Erkläre das Ziel, die beiden Wege und wo sie ankamen.','<p>Beide suchten einen Seeweg nach Indien. Kolumbus segelte 1492 für Spanien nach Westen und landete in Amerika. Da Gama segelte für Portugal um Afrika herum und erreichte 1498 Indien.</p><p class="e">1 P. Ziel · 1 P. Kolumbus · 1 P. da Gama.</p>'],
+ ['g_o11','Sieg der Spanier','g4','Waffen, Pferde, Verbündete, Krankheiten.','Erkläre mit drei Gründen, warum wenige Spanier die grossen Reiche der Azteken und Inka erobern konnten.','<p>Die Spanier hatten Feuerwaffen, Rüstungen und Pferde. Unterdrückte Völker halfen ihnen als Verbündete. Eingeschleppte Krankheiten wie die Pocken töteten sehr viele Menschen. Bei den Inka gab es ausserdem einen Bürgerkrieg.</p><p class="e">1 P. pro Grund.</p>'],
+ ['g_o12','Fachbegriffe anwenden','g7','Schreib zu jedem Begriff einen eigenen Satz.','Schreib mit jedem Begriff einen sinnvollen Satz: Kolonie, Plantage, Karavelle.','<p>Brasilien war lange eine <b>Kolonie</b> von Portugal. Auf der <b>Plantage</b> mussten versklavte Menschen Zuckerrohr ernten. Mit der <b>Karavelle</b> konnten die Portugiesen auch gegen den Wind segeln.</p><p class="e">1 P. pro Satz, der zeigt, dass du den Begriff verstehst.</p>'],
+ ['g_o13','Zheng He','g3','China, riesige Flotte, vor den Europäern.','Wer war Zheng He, und warum ist er für die Geschichte wichtig?','<p>Zheng He war ein Admiral des Kaisers von China. Er fuhr zwischen 1405 und 1433 mit einer riesigen Flotte bis nach Ostafrika. Er zeigt, dass nicht nur Europäer grosse Seefahrten machten und dass China damals sogar früher unterwegs war.</p><p class="e">1 P. Person · 1 P. Reisen · 1 P. Bedeutung.</p>'],
+ ['g_o14','«Entdecker» in Anführungszeichen','g4','Dort lebten schon Menschen.','Im Lernziel steht das Wort «Entdecker» in Anführungszeichen. Erkläre, warum.','<p>In Amerika lebten schon seit Tausenden von Jahren Menschen mit eigenen Kulturen. Das Land war also nur für die Europäer neu. Für die indigenen Völker war die «Entdeckung» der Anfang von Eroberung und Unterdrückung.</p><p class="e">1 P. Es lebten schon Menschen dort · 1 P. nur für Europäer neu · 1 P. Folgen für die Indigenen.</p>'],
+ ['g_o15','Sprachen erklären','g6','Kolonien → Sprachen.','Erkläre, warum man in Südamerika heute Spanisch, Portugiesisch, Englisch, Niederländisch und Französisch spricht.','<p>Die Gebiete waren Kolonien von europäischen Ländern. Durch den Vertrag von Tordesillas ging der Osten (Brasilien) an Portugal und der Westen an Spanien. Später hatten auch England (Guyana), die Niederlande (Suriname) und Frankreich (Französisch-Guayana) Kolonien.</p><p class="e">1 P. Kolonien · 1 P. Tordesillas mit Spanien und Portugal · 1 P. ein weiteres Beispiel.</p>']];
+const ON={g_o1:O_BUCH,g_o2:O_WELT,g_o3:O_VOR,g_o4:O_TOR,g_o5:O_KULT,g_o6:O_AUS,g_o7:O_DREI};
+NEU.forEach(([k,h,l,tip,q,sol])=>{INFO[k]=[h,'',l,tip];TAGINFO[k]=[h,''];TIPS[k]=[l,tip];ON[k]=op(q,3,sol)});
+const VT=[['g_buch',BUCH,2],['g_gut',GUT,2],['g_folg',FOLG,2],['g_welt',WELT,3],['g_vor',VOR,2],['g_wer',WER,4],['g_tord',TORD,1],['g_azin',AZIN,3],['g_hoch',HOCH,1],['g_erob',EROB,2],['g_erow',EROW,1],['g_kult',KULT,2],['g_aus',AUS,3],['g_drei',DREI,2],['g_drew',DREW,1],['g_kars',KARS,3],['g_spr',SPR,3],['g_facs',FACS,3]];
+const VO=[['g_o1','g_o10','g_o7'],['g_o2','g_o4','g_o8'],['g_o3','g_o11','g_o12'],['g_o9','g_o5','g_o15'],['g_o13','g_o14','g_o6']];
+VO.forEach((os,v)=>{const L='ABCDE'[v];EX.push({id:'geschichte-v'+L.toLowerCase(),name:`Version ${L} · ganze Prüfung`,sub:'alle Lernziele · eigene Fragen in jeder Version',time:45,learn:'g1',goals:EX.find(e=>e.id==='geschichte-gesamt').goals,
+ tasks:[...VT.map(([t,a,n])=>Object.assign(A(t,Array.from({length:n},(_,k)=>a[(v+5*k)%a.length])),{fixed:1,mix:1})),...os.map(o=>A(o,[ON[o]]))]})});
+
 SUBJECTS.push({id:'geschichte',name:'Geschichte',sub:'Buchdruck & europäische Expansion',exams:EX,learn:LEARN,
  learnName:'Lernpfad',learnTitle:'🧭 Lernpfad – alle Lernziele',learnDesc:'7 Schritte: Buchdruck → Weltbild → Entdecker → Azteken & Inka → Dreieckshandel → Karte Südamerikas → Fachbegriffe. Mit Tabellen, Karte und Mini-Test.'});
 }
@@ -3900,6 +3935,7 @@ function mixOpts(it){if(it.t!=='mc')return it;const c=Object.assign({},it);c.o=s
 function varyTasks(src,used,keys){const mark=it=>{used.add(it);keys.add(key(it))};
  src.forEach(t=>t.items.forEach(it=>{if(it.t==='open'||it.t==='set')mark(it)}));
  return src.map(t=>{const auto=t.items.filter(it=>AUTO(it.t));
+  if(t.mix){t.items.forEach(mark);return Object.assign({},t,{items:t.items.map(it=>mixOpts(cp(it,t.ctx)))})}
   if(!t.tag||!auto.length||t.fixed)return t;
   const cands=shuffle(pool(t.tag).filter(c=>AUTO(c.it.t)&&!used.has(c.it)&&!keys.has(key(c.it))));
   const items=[];let k=0;
